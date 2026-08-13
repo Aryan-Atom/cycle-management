@@ -1,0 +1,21 @@
+/* 설비 로드맵 · 개요(전체 공정 조망) — 전용 스타일.
+   레인·아이템·연도헤더는 roadmap.scoped.css의 기존 클래스를 재사용(거버넌스: 컴포넌트 재정의 금지).
+   여기서는 "공정 섹션 헤더"와 "설비 지정 모드"에 필요한 배치만, 토큰 기반으로 추가한다. */
+
+/* 좌측 라벨 — 공정명(작게) 위 · 설비명(기본) 아래로 스택. 공정 로드맵의 단일 설비명 라벨과
+   구분해, 개요는 여러 공정이 섞이므로 소속 공정을 항상 함께 표기한다. */
+body[data-page="product-roadmap"] .rm-ov-lab__txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+body[data-page="product-roadmap"] .rm-ov-lab__proc { color: var(--text-gray-subtlest); }
+
+/* 설비 지정 모달 — 공정별 전체 설비를 나열해 체크로 핵심 여부 지정 */
+body[data-page="product-roadmap"] .rm-ov-pick { display: flex; flex-direction: column; gap: var(--space-6); max-height: 60vh; overflow-y: auto; }
+body[data-page="product-roadmap"] .rm-ov-pick__sec { display: flex; flex-direction: column; gap: var(--space-1); }
+body[data-page="product-roadmap"] .rm-ov-pick__h { color: var(--text-gray-subtlest); margin-bottom: var(--space-1); }
+body[data-page="product-roadmap"] .rm-ov-pick__row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; cursor: pointer; }
+body[data-page="product-roadmap"] .rm-ov-pick__nm { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-gray-base); }
+body[data-page="product-roadmap"] .rm-lane.is-unpicked .rm-item__card { box-shadow: none; }
+
+/* 전체 미지정 빈 상태 */
+body[data-page="product-roadmap"] .rm-ov-empty { padding: var(--space-11) var(--space-6); text-align: center; }
+body[data-page="product-roadmap"] .rm-ov-empty__t { font: 600 15px/22px var(--font); color: var(--text-gray-base); margin-bottom: var(--space-2); }
+body[data-page="product-roadmap"] .rm-ov-empty__d { font: 400 13px/19px var(--font); color: var(--text-gray-subtlest); }

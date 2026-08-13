@@ -1,0 +1,27 @@
+{
+  "name": "elm-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:erm-v2": "vite --mode erm-v2",
+    "build": "vite build",
+    "build:erm-v2": "vite build --mode erm-v2",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "cross-env": "^10.1.0",
+    "oxlint": "^1.75.0",
+    "vite": "^8.2.0"
+  },
+  "description": "ELM web app — Vite React port of ml.html"
+}

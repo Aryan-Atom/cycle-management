@@ -1,0 +1,16 @@
+/* EDS · Elevation (shadow) + corner radius */
+:root{
+/* ═══ SHADOW — Elevation 4단계 ═════════════════════════════════ */
+  --shadow-10:0 1px 3px 0 rgba(0,0,0,.08), 0 1px 2px 0 rgba(0,0,0,.06);
+  --shadow-20:0 2px 8px 0 rgba(0,0,0,.10), 0 1px 3px 0 rgba(0,0,0,.06);
+  --shadow-30:0 4px 16px 0 rgba(0,0,0,.12), 0 2px 6px 0 rgba(0,0,0,.07);
+  --shadow-40:0 8px 24px 0 rgba(0,0,0,.14), 0 3px 8px 0 rgba(0,0,0,.08);
+  /* 하단 도킹 바(액션바/푸터 트레이) 전용 — 상단 헤어라인과 역할 분담.
+     경계는 border-top(헤어라인)이 담당하고, 이 그림자는 '선'이 아니라
+     위로 흩어지는 부드러운 halo(넓은 blur + 강한 음수 spread)로 '떠 있는 느낌'만 준다. */
+  --shadow-dock:0 -1px 1px 0 rgba(0,0,0,.02), 0 -10px 28px -12px rgba(0,0,0,.10);
+
+  /* ═══ RADIUS — 6-step + full ═══════════════════════════════════ */
+  --radius-0:0;    --radius-1:2px;  --radius-2:4px;  --radius-3:6px;
+  --radius-4:8px;  --radius-5:12px; --radius-full:999px;
+}

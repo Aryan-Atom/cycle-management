@@ -1,0 +1,10 @@
+/* EDS · Webfonts — Pretendard Variable (self-hosted)
+   Korean-first business UI typeface. Variable weight axis 45–920;
+   the design system uses 400 / 500 / 700. */
+@font-face{
+  font-family:'Pretendard Variable';
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+  src:url('/fonts/PretendardVariable.ttf') format('truetype-variations');
+}

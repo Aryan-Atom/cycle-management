@@ -1,0 +1,26 @@
+// ELM style entry — import once from main.jsx
+import './eds/00-webfonts.css';
+import './eds/01-colors.css';
+import './eds/02-typography.css';
+import './eds/03-spacing.css';
+import './eds/04-elevation.css';
+import './eds/05-motion.css';
+import './eds/06-layers.css';
+import './eds/07-reset.css';
+import './eds/08-icon-type.css';
+import './eds/09-components.css';
+import './pages/home.css';
+import './pages/home-tonal.css';
+import './pages/operator-cycles.css';
+import './pages/permissions.css';
+import './pages/cycle-detail.css';
+import './pages/page-container.css';
+import './pages/project.css';
+import './pages/stub-screens.css';
+import './shell/app-shell.css';
+import './pages/roadmap.css';
+import './pages/roadmap-overview.css';
+import './pages/process-roadmap.css';
+import './components/perm-request.css';
+import './pages/my-permissions.css';
+import './pages/page-sub-fix.css';

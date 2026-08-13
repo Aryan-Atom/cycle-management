@@ -1,0 +1,59 @@
+/* EDS · Icon sizes + typography utility classes (.font-*) */
+/* ───────────────────────────────────────────────────────────────────
+   1.3 · ICON SIZES — 16px 기본, 보조 12px / 20px
+   ─────────────────────────────────────────────────────────────────── */
+.i12{width:12px; height:12px; flex-shrink:0;}
+.i16{width:16px; height:16px; flex-shrink:0;}
+.i20{width:20px; height:20px; flex-shrink:0;}
+
+/* ───────────────────────────────────────────────────────────────────
+   1.4 · TYPOGRAPHY UTILITIES — 9단계 묶음 클래스
+   Heading 3단계 · Body 2단계 · Label 4단계
+   ─────────────────────────────────────────────────────────────────────
+   Weight 시스템 (3단)
+   ───────────────────────────────────────────────────────────────────
+   · 400 (Regular)  — 모든 텍스트의 기본값. Body·Label·셀 내용
+   · 500 (Medium)   — 컨트롤(버튼·탭·메뉴·칩) 상시 / 강조(.is-emphasis)
+   · 700 (Bold)     — Heading 전용. 추후 metric 확장 검토
+   ───────────────────────────────────────────────────────────────────
+   Label vs Body 구분 — 사이즈가 같아도 행간으로 용처를 가른다
+   · Label : 행간이 좁음(line-height ≈ size×1.27~1.5). 단일 행 보장, UI 부속
+   · Body  : 행간이 넓음(line-height ≈ size×1.5~1.71). 다행성 본문
+   ───────────────────────────────────────────────────────────────────
+   사이즈 분포 (label-md/body-md, label-sm/body-sm 짝 구조)
+   · 14px : label-md(행간 20) · body-md(행간 24)
+   · 12px : label-sm(행간 16) · body-sm(행간 18)
+   ─────────────────────────────────────────────────────────────────── */
+.font-heading-lg{font-size:24px; line-height:32px; letter-spacing:-0.020em; font-weight:700;}
+.font-heading-md{font-size:20px; line-height:28px; letter-spacing:-0.018em; font-weight:700;}
+.font-heading-sm{font-size:16px; line-height:24px; letter-spacing:-0.015em; font-weight:700;}
+.font-heading-xs{font-size:14px; line-height:20px; letter-spacing:-0.010em; font-weight:700;}
+
+/* Metric / Data — KPI·대형 수치 전용. tabular figures 고정(자릿수 정렬), 타이트 트래킹.
+   (Carbon 'fluid heading'·Material 'display'의 데이터 표시 계열 벤치마크) */
+.font-metric-lg{font-size:32px; line-height:36px; letter-spacing:-0.020em; font-weight:700; font-feature-settings:"tnum" on,"lnum" on; font-variant-numeric:tabular-nums;}
+.font-metric-md{font-size:24px; line-height:28px; letter-spacing:-0.018em; font-weight:700; font-feature-settings:"tnum" on,"lnum" on; font-variant-numeric:tabular-nums;}
+.font-metric-sm{font-size:14px; line-height:20px; letter-spacing:-0.010em; font-weight:700; font-feature-settings:"tnum" on,"lnum" on; font-variant-numeric:tabular-nums;}
+
+.font-body-md   {font-size:14px; line-height:24px; letter-spacing:-0.010em; font-weight:400;}
+.font-body-sm   {font-size:12px; line-height:18px; letter-spacing:-0.005em; font-weight:400;}
+
+.font-label-lg  {font-size:16px; line-height:24px; letter-spacing:-0.015em; font-weight:400;}
+.font-label-md,
+.tbl td, .dt td  {font-size:14px; line-height:20px; letter-spacing:-0.010em; font-weight:400;}
+.font-label-sm  {font-size:12px; line-height:16px; letter-spacing:-0.005em; font-weight:400;}
+.font-label-xs  {font-size:11px; line-height:14px; letter-spacing: 0;       font-weight:400;}
+
+/* 테이블 헤더 — 메타 텍스트로서 상시 500, color subtle로 위계 보강 */
+.tbl th, .dt th  {font-size:12px; line-height:16px; letter-spacing:-0.005em; font-weight:500; color:var(--text-gray-subtle);}
+
+/* Emphasis modifier — Body·Label 강조(500)
+   ※ 테이블 헤더는 이미 500이므로 .is-emphasis 적용 대상에서 제외 */
+.font-body-md.is-emphasis,
+.font-body-sm.is-emphasis,
+.font-label-lg.is-emphasis,
+.font-label-md.is-emphasis,
+.font-label-sm.is-emphasis,
+.font-label-xs.is-emphasis,
+.tbl td.is-emphasis,
+.dt td.is-emphasis{font-weight:500;}

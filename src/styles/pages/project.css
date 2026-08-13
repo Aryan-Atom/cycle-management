@@ -1,0 +1,37 @@
+/* proto/project.css -> body[data-page="project"] (SPA route-scoped)
+   프로젝트 모듈 — 셸(.app/.main/.snav)·사이드 메뉴·준비 중 빈 화면.
+   EDS 컴포넌트(.snav-item 등)는 그대로 쓰고, 배치 헬퍼만 토큰 기반으로 추가. */
+body[data-page="project"]{margin:0;background:var(--surface-gray-base);color:var(--text-gray-base);font-feature-settings:"tnum" on,"lnum" on;}
+body[data-page="project"] *{box-sizing:border-box;}
+
+/* App shell */
+body[data-page="project"] .app{display:flex;height:100vh;overflow:hidden;}
+body[data-page="project"] .snav{flex-shrink:0;overflow-y:auto;}
+body[data-page="project"] .main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;}
+body[data-page="project"] .scroll{flex:1;overflow-y:auto;scrollbar-gutter:stable;}
+
+/* Side header (접기) */
+body[data-page="project"] .snav-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-6) var(--space-5) var(--space-4);}
+body[data-page="project"] .snav-head__title{font-size:16px;line-height:24px;letter-spacing:-0.015em;font-weight:700;color:var(--text-gray-base);}
+body[data-page="project"] .snav-toggle.ic-btn{width:24px;height:24px;border-radius:var(--radius-3);}
+body[data-page="project"] .snav-toggle.ic-btn:hover{background:var(--fill-gray-base-hovered);}
+body[data-page="project"] .snav-toggle svg{width:16px;height:16px;}
+body[data-page="project"] .snav.is-collapsed{display:none;}
+body[data-page="project"] .snav-reopen-anchor{position:fixed;left:84px;top:14px;z-index:60;display:none;}
+body[data-page="project"] .snav-reopen{width:32px;height:32px;align-items:center;justify-content:center;border:1px solid var(--border-gray);background:var(--surface-gray-base);border-radius:var(--radius-3);color:var(--text-gray-subtle);cursor:pointer;}
+body[data-page="project"] .snav-reopen:hover{background:var(--fill-gray-base-hovered);color:var(--text-gray-base);}
+body[data-page="project"] .snav-reopen svg{width:16px;height:16px;}
+body.snav-off .snav-reopen-anchor{display:inline-flex;}
+
+/* 사이드 메뉴 — 부모 캐럿 + 하위 항목 들여쓰기(배치 헬퍼) */
+body[data-page="project"] .snav-item > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+body[data-page="project"] .snav-parent .snav-caret{margin-left:auto;flex-shrink:0;width:16px;height:16px;color:var(--text-gray-subtlest);transition:transform var(--duration-fast) var(--ease-out);}
+body[data-page="project"] .snav-parent .snav-caret:not(.is-open){transform:rotate(-90deg);}
+body[data-page="project"] .snav-sub{padding-left:var(--space-8);}
+
+/* 준비 중 빈 화면 */
+body[data-page="project"] .proj-empty{flex:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--space-5);padding:var(--space-10);}
+body[data-page="project"] .proj-empty__ic{width:56px;height:56px;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;background:var(--fill-active-default);color:var(--text-brand);}
+body[data-page="project"] .proj-empty__ic svg{width:24px;height:24px;}
+body[data-page="project"] .proj-empty__t{margin:0;color:var(--text-gray-base);}
+body[data-page="project"] .proj-empty__d{margin:0;max-width:360px;color:var(--text-gray-subtle);font-size:14px;line-height:20px;letter-spacing:-0.010em;}

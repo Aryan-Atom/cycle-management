@@ -1,0 +1,85 @@
+/* proto/stub-screens.scoped.css
+   임시(준비 중) 조회·작성 화면 3종의 셸 레이아웃.
+   · 컴포넌트 외형은 손대지 않고, 페이지 셸 레이아웃(.app/.snav/.main/.scroll)만
+     신규 data-page 스코프에 공급한다(다른 화면의 scoped CSS와 동일한 역할). */
+body[data-page="product-roadmap"],
+body[data-page="process-view"],
+body[data-page="item-write"]{
+  margin:0;background:var(--surface-gray-base);color:var(--text-gray-base);
+  font-feature-settings:"tnum" on,"lnum" on;
+}
+body[data-page="product-roadmap"] *,
+body[data-page="process-view"] *,
+body[data-page="item-write"] *{box-sizing:border-box;}
+body[data-page="product-roadmap"] .app,
+body[data-page="process-view"] .app,
+body[data-page="item-write"] .app{display:flex;height:100vh;overflow:hidden;}
+body[data-page="product-roadmap"] .snav,
+body[data-page="process-view"] .snav,
+body[data-page="item-write"] .snav{flex-shrink:0;overflow-y:auto;}
+body[data-page="product-roadmap"] .main,
+body[data-page="process-view"] .main,
+body[data-page="item-write"] .main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;}
+body[data-page="product-roadmap"] .scroll,
+body[data-page="process-view"] .scroll,
+body[data-page="item-write"] .scroll{flex:1;overflow-y:auto;scrollbar-gutter:stable;}
+
+/* 본문 래퍼 — 차수 관리와 동일한 좌측 정렬 페이지 폭 */
+body[data-page="product-roadmap"] .stub-wrap,
+body[data-page="process-view"] .stub-wrap,
+body[data-page="item-write"] .stub-wrap{max-width:none;}
+
+/* 브레드크럼 — 차수 관리(.cyc-crumb)와 동일 토큰 */
+body[data-page="product-roadmap"] .crumb,
+body[data-page="process-view"] .crumb,
+body[data-page="item-write"] .crumb{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-5);
+  font-size:13px;line-height:18px;letter-spacing:-0.005em;color:var(--text-gray-subtle);white-space:nowrap;flex-wrap:nowrap;}
+body[data-page="product-roadmap"] .crumb a,
+body[data-page="process-view"] .crumb a,
+body[data-page="item-write"] .crumb a{color:var(--text-gray-subtle);text-decoration:none;flex-shrink:0;}
+body[data-page="product-roadmap"] .crumb a:hover,
+body[data-page="process-view"] .crumb a:hover,
+body[data-page="item-write"] .crumb a:hover{color:var(--text-gray-base);}
+body[data-page="product-roadmap"] .crumb svg,
+body[data-page="process-view"] .crumb svg,
+body[data-page="item-write"] .crumb svg{width:13px;height:13px;flex-shrink:0;color:var(--text-gray-subtlest);}
+body[data-page="product-roadmap"] .crumb .crumb__cur,
+body[data-page="process-view"] .crumb .crumb__cur,
+body[data-page="item-write"] .crumb .crumb__cur{color:var(--text-gray-base);flex-shrink:0;}
+
+/* 페이지 헤더 */
+body[data-page="product-roadmap"] .stub-phead,
+body[data-page="process-view"] .stub-phead,
+body[data-page="item-write"] .stub-phead{margin-bottom:var(--space-9);}
+body[data-page="product-roadmap"] .stub-phead h1,
+body[data-page="process-view"] .stub-phead h1,
+body[data-page="item-write"] .stub-phead h1{margin:0;word-break:keep-all;}
+
+/* Empty State(준비 중) — 카드 표면 안에 배치 */
+body[data-page="product-roadmap"] .stub-card,
+body[data-page="process-view"] .stub-card,
+body[data-page="item-write"] .stub-card{border:1px solid var(--border-gray);border-radius:var(--radius-4);
+  background:var(--surface-gray-base);}
+body[data-page="product-roadmap"] .empty-state,
+body[data-page="process-view"] .empty-state,
+body[data-page="item-write"] .empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:var(--space-12) var(--space-9);}
+body[data-page="product-roadmap"] .empty-state__ic,
+body[data-page="process-view"] .empty-state__ic,
+body[data-page="item-write"] .empty-state__ic{width:56px;height:56px;border-radius:var(--radius-4);
+  background:var(--surface-gray-stronger);color:var(--text-gray-subtle);display:flex;align-items:center;justify-content:center;
+  margin-bottom:var(--space-6);}
+body[data-page="product-roadmap"] .empty-state__ic svg,
+body[data-page="process-view"] .empty-state__ic svg,
+body[data-page="item-write"] .empty-state__ic svg{width:26px;height:26px;}
+body[data-page="product-roadmap"] .empty-state h2,
+body[data-page="process-view"] .empty-state h2,
+body[data-page="item-write"] .empty-state h2{font-size:16px;line-height:24px;letter-spacing:-0.015em;font-weight:700;
+  margin:0 0 var(--space-3);word-break:keep-all;}
+body[data-page="product-roadmap"] .empty-state p,
+body[data-page="process-view"] .empty-state p,
+body[data-page="item-write"] .empty-state p{font-size:14px;line-height:24px;letter-spacing:-0.010em;
+  color:var(--text-gray-subtlest);margin:0;max-width:460px;}
+body[data-page="product-roadmap"] .stub-tag,
+body[data-page="process-view"] .stub-tag,
+body[data-page="item-write"] .stub-tag{margin-top:var(--space-6);}

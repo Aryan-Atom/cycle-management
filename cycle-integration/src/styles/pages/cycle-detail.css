@@ -1,0 +1,251 @@
+/* proto/operator-cycle-detail.css -> body[data-page="cycle-detail"] (SPA route-scoped) */
+body[data-page="cycle-detail"] *{box-sizing:border-box;}body[data-page="cycle-detail"]{margin:0;background:var(--surface-gray-base);color:var(--text-gray-base);
+  font-feature-settings:"tnum" on,"lnum" on;}body[data-page="cycle-detail"] .app{display:flex;height:100vh;overflow:hidden;}body[data-page="cycle-detail"] .snav{flex-shrink:0;overflow-y:auto;}body[data-page="cycle-detail"] .snav-item{text-decoration:none;}body[data-page="cycle-detail"] .snav-item.is-navpress:not(.active){background:var(--fill-gray-base-pressed);color:var(--text-gray-base);}body[data-page="cycle-detail"] .snav-item__txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}body[data-page="cycle-detail"] .main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;}body[data-page="cycle-detail"] .scroll{flex:1;overflow-y:auto;scrollbar-gutter:stable;}body[data-page="cycle-detail"] .cd-wrap{max-width:960px;margin:0 auto;}body[data-page="cycle-detail"] .snav-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-6) var(--space-5) var(--space-4);}body[data-page="cycle-detail"] .snav-head__title{font-size:16px;line-height:24px;letter-spacing:-0.015em;font-weight:700;color:var(--text-gray-base);}body[data-page="cycle-detail"] .snav-toggle.ic-btn:hover{background:var(--fill-gray-base-hovered);}body[data-page="cycle-detail"] .snav-toggle svg{width:16px;height:16px;}body[data-page="cycle-detail"] .snav.is-collapsed{display:none;}body[data-page="cycle-detail"] .snav-reopen{position:fixed;left:84px;top:14px;z-index:60;display:none;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid var(--border-gray);background:var(--surface-gray-base);border-radius:var(--radius-3);cursor:pointer;color:var(--text-gray-subtle);box-shadow:var(--shadow-10);}body[data-page="cycle-detail"] .snav-reopen:hover{background:var(--fill-gray-base-hovered);color:var(--text-gray-base);}body[data-page="cycle-detail"] .snav-reopen svg{width:16px;height:16px;}body[data-page="cycle-detail"].snav-off .snav-reopen{display:inline-flex;}body[data-page="cycle-detail"] .crumb{display:flex;align-items:center;gap:var(--space-3);font-size:12px;line-height:16px;letter-spacing:-0.005em;color:var(--text-gray-subtlest);margin-bottom:var(--space-5);white-space:nowrap;}body[data-page="cycle-detail"] .crumb a{color:var(--text-gray-subtlest);text-decoration:none;}body[data-page="cycle-detail"] .crumb a:hover{color:var(--text-gray-base);}body[data-page="cycle-detail"] .crumb svg{width:13px;height:13px;flex-shrink:0;}body[data-page="cycle-detail"] .crumb__cur{color:var(--text-gray-base);}body[data-page="cycle-detail"] .cd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-7);margin-bottom:var(--space-6);flex-wrap:wrap;}body[data-page="cycle-detail"] .cd-head__main{min-width:0;flex:1 1 auto;}body[data-page="cycle-detail"] .cd-head__titlerow{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;}body[data-page="cycle-detail"] .cd-head__title{margin:0;}body[data-page="cycle-detail"] .cd-head__meta{margin-top:var(--space-4);display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-3) var(--space-4);
+  font-size:14px;line-height:20px;letter-spacing:-0.010em;color:var(--text-gray-subtle);}body[data-page="cycle-detail"] .cd-head__meta b{font-weight:500;color:var(--text-gray-base);font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-head__sep{display:inline-block;width:3px;height:3px;border-radius:var(--radius-full);background:var(--border-gray-strong);vertical-align:middle;}body[data-page="cycle-detail"] .cd-head__div{display:inline-block;width:3px;height:3px;border-radius:var(--radius-full);background:var(--border-gray-strong);margin:0 var(--space-2);vertical-align:middle;}body[data-page="cycle-detail"] .cd-head__act{flex-shrink:0;display:flex;align-items:center;gap:var(--space-3);}body[data-page="cycle-detail"] .cd-wf{border:1px solid var(--border-gray);border-radius:var(--radius-5);background:var(--surface-gray-base);margin-bottom:var(--space-5);overflow:hidden;}body[data-page="cycle-detail"] .cd-wf__node{width:24px;height:24px;border-radius:var(--radius-full);background:var(--surface-gray-base);border:3px solid var(--border-gray-strong);position:relative;z-index:1;
+  color:var(--text-gray-subtle);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;flex-shrink:0;}body[data-page="cycle-detail"] .cd-wf__node svg{width:16px;height:16px;}body[data-page="cycle-detail"] .cd-wf__item.is-done .cd-wf__node{background:var(--fill-brand-strong-default);border-color:var(--fill-brand-strong-default);color:var(--text-inverse);}body[data-page="cycle-detail"] .cd-wf__item.is-done .cd-wf__lb{color:var(--text-gray-base);}body[data-page="cycle-detail"] .cd-wf__item.is-current .cd-wf__node{background:var(--surface-gray-base);border-color:var(--fill-brand-strong-default);border-width:6px;color:var(--text-brand);}body[data-page="cycle-detail"] .cd-wf__item.is-current .cd-wf__lb{color:var(--text-brand);font-weight:500;}body[data-page="cycle-detail"] .cd-wf__item.is-skip .cd-wf__node{border-style:dashed;border-width:2px;border-color:var(--border-gray-strong);background:var(--surface-gray-strong);color:var(--text-disabled);}body[data-page="cycle-detail"] .cd-wf__item.is-skip .cd-wf__lb{color:var(--text-disabled);text-decoration:line-through;}body[data-page="cycle-detail"] .cd-wf__badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--text-brand);background:var(--fill-active-default);border:1px solid color-mix(in srgb,var(--text-brand) 30%,transparent);padding:1px 7px;border-radius:var(--radius-full);white-space:nowrap;z-index:5;}body[data-page="cycle-detail"] .cd-wf__item.is-done + .cd-wf__line.is-skip,body[data-page="cycle-detail"] .cd-actionmsg{margin-bottom:var(--space-7);}body[data-page="cycle-detail"] .cd-branch{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6);border-top:1px solid var(--border-gray);background:var(--surface-gray-strong);}body[data-page="cycle-detail"] .cd-branch__ic{flex-shrink:0;display:inline-flex;color:var(--text-brand);}body[data-page="cycle-detail"] .cd-branch--warn .cd-branch__ic{color:var(--text-warning);}body[data-page="cycle-detail"] .cd-branch__txt{flex:1;min-width:0;font-size:13px;line-height:1.5;color:var(--text-gray-subtle);}body[data-page="cycle-detail"] .cd-branch__txt b{color:var(--text-gray-base);font-weight:600;}body[data-page="cycle-detail"] .cd-branch .btn{flex-shrink:0;}body[data-page="cycle-detail"] .cd-wf__rounds{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6) 0;}body[data-page="cycle-detail"] .cd-wf__rounds-lb{color:var(--text-gray-subtle);}body[data-page="cycle-detail"] .cd-wf__rounds-seg{display:flex;gap:var(--space-2);}body[data-page="cycle-detail"] .cd-wf.is-readonly .cd-wf__step{opacity:.72;}body[data-page="cycle-detail"] .cd-wf__badge.is-verdict{color:var(--text-gray-base);background:var(--surface-gray-base);border-color:var(--border-gray-strong);}body[data-page="cycle-detail"] .cd-wf__dp{margin-top:2px;width:74px;}body[data-page="cycle-detail"] .cd-wf__dp .dp-wrap{width:100%;}body[data-page="cycle-detail"] .cd-wf__dp.is-unset .dp-input{border-color:color-mix(in srgb,var(--text-brand) 45%,transparent);}body[data-page="cycle-detail"] .cd-wf__dp .dp-input{height:24px;padding:0 4px;font-size:11px;min-width:0;}body[data-page="cycle-detail"] .cd-wf__dp .dp-icon{display:none;}body[data-page="cycle-detail"] .cd-actionmsg .sec-msg-actions{margin-top:var(--space-4);}body[data-page="cycle-detail"] .cd-tabs{margin-bottom:var(--space-7);}body[data-page="cycle-detail"] .tab-line-item{cursor:pointer;background:none;border:0;font-family:var(--font);}body[data-page="cycle-detail"] .cd-gate{display:flex;flex-direction:column;gap:var(--space-6);border:1px solid var(--border-gray);
+  border-radius:var(--radius-5);background:var(--surface-gray-base);padding:var(--space-8);margin-bottom:var(--space-8);}body[data-page="cycle-detail"] .cd-gate__head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;}body[data-page="cycle-detail"] .cd-gate__rate{display:flex;align-items:baseline;gap:var(--space-3);}body[data-page="cycle-detail"] .cd-gate__pct{font-size:24px;line-height:32px;letter-spacing:-0.020em;font-weight:700;color:var(--text-gray-base);font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-gate__pct.is-full{color:var(--text-success);}body[data-page="cycle-detail"] .cd-gate__ratelb{font-size:14px;color:var(--text-gray-subtle);}body[data-page="cycle-detail"] .cd-gate__legend{display:flex;align-items:center;gap:var(--space-6);flex-wrap:wrap;}body[data-page="cycle-detail"] .cd-gate__lg{display:inline-flex;align-items:center;gap:var(--space-3);font-size:14px;color:var(--text-gray-subtle);font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-gate__lg b{font-weight:500;color:var(--text-gray-base);}body[data-page="cycle-detail"] .cd-gate__lg .dot{width:8px;height:8px;border-radius:var(--radius-full);flex-shrink:0;}body[data-page="cycle-detail"] .cd-gate__lg .dot.done{background:var(--fill-brand-strong-default);}body[data-page="cycle-detail"] .cd-gate__lg .dot.wip{background:var(--border-gray-strong);}body[data-page="cycle-detail"] .cd-gate__lg.muted{color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-gate__sbar{display:flex;height:10px;border-radius:var(--radius-full);overflow:hidden;background:var(--surface-gray-strongest);}body[data-page="cycle-detail"] .cd-gate__sbar > i{display:block;height:100%;transition:width var(--duration-slow) var(--ease-out);}body[data-page="cycle-detail"] .cd-gate__sbar > i.done{background:var(--fill-brand-strong-default);}body[data-page="cycle-detail"] .cd-gate__sbar > i.wip{background:var(--border-interactive-default);}body[data-page="cycle-detail"] .cd-gate__sbar.is-full > i.done{background:var(--text-success);}body[data-page="cycle-detail"] .cd-tools{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);}body[data-page="cycle-detail"] .cd-tools__left{display:flex;align-items:center;gap:var(--space-3);flex:1;min-width:0;}body[data-page="cycle-detail"] .cd-tools__right{margin-left:auto;display:flex;align-items:center;gap:var(--space-3);}body[data-page="cycle-detail"] .cd-help{position:relative;display:inline-flex;align-items:center;justify-content:center;color:var(--text-gray-subtlest);
+  cursor:help;border-radius:var(--radius-full);outline:none;}body[data-page="cycle-detail"] .cd-help:hover,body[data-page="cycle-detail"] .cd-help:focus-visible{color:var(--text-gray-subtle);}body[data-page="cycle-detail"] .cd-help:focus-visible{box-shadow:0 0 0 3px var(--fill-active-default);}body[data-page="cycle-detail"] .cd-help__tip{position:absolute;top:calc(100% + var(--space-2));left:50%;transform:translateX(-50%) translateY(-4px);
+  z-index:var(--z-dropdown);min-width:200px;padding:var(--space-4) var(--space-5);
+  background:var(--surface-gray-inverse,#1f2329);color:var(--text-gray-inverse,#fff);
+  border-radius:var(--radius-4);box-shadow:var(--shadow-3,0 6px 20px rgba(0,0,0,.18));
+  display:flex;flex-direction:column;gap:var(--space-3);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,transform .12s ease;}body[data-page="cycle-detail"] .cd-help:hover .cd-help__tip,body[data-page="cycle-detail"] .cd-help:focus-visible .cd-help__tip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}body[data-page="cycle-detail"] .cd-help__tip::before{content:"";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+  border:5px solid transparent;border-bottom-color:var(--surface-gray-inverse,#1f2329);}body[data-page="cycle-detail"] .cd-help__row{display:flex;align-items:baseline;gap:var(--space-4);white-space:nowrap;}body[data-page="cycle-detail"] .cd-help__k{flex-shrink:0;width:34px;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--text-gray-inverse-subtle,rgba(255,255,255,.6));}body[data-page="cycle-detail"] .cd-help__v{font-size:12px;font-weight:500;}body[data-page="cycle-detail"] .cd-search{width:240px;flex-shrink:0;}body[data-page="cycle-detail"] .cd-tools .chip svg{width:14px;height:14px;}body[data-page="cycle-detail"] .cd-st{border:1px solid var(--border-gray);border-radius:var(--radius-5);background:var(--surface-gray-base);overflow:hidden;}body[data-page="cycle-detail"] .cd-stscroll{overflow-x:auto;}body[data-page="cycle-detail"] .cd-grid{min-width:680px;}body[data-page="cycle-detail"] .cd-row{display:grid;grid-template-columns:minmax(150px,1.4fr) 66px 66px 66px minmax(120px,1fr);
+  gap:var(--space-5);align-items:center;min-height:40px;padding:0 var(--space-6);}body[data-page="cycle-detail"] .cd-st__head{background:var(--surface-gray-strong);border-bottom:1px solid var(--border-gray);position:sticky;top:0;z-index:2;}body[data-page="cycle-detail"] .cd-st__head .cd-th{font-size:12px;line-height:16px;letter-spacing:-0.005em;font-weight:500;color:var(--text-gray-subtle);white-space:nowrap;}body[data-page="cycle-detail"] .cd-th.right{text-align:right;}body[data-page="cycle-detail"] .cd-th.num{text-align:center;}body[data-page="cycle-detail"] .cd-pgroup{border-top:1px solid var(--border-gray);}body[data-page="cycle-detail"] .cd-pgroup:first-child{border-top:0;}body[data-page="cycle-detail"] .cd-prow{cursor:pointer;transition:background var(--duration-instant) var(--ease-out);}body[data-page="cycle-detail"] .cd-prow:hover{background:var(--surface-gray-strong);}body[data-page="cycle-detail"] .cd-prow:focus-visible{outline:2px solid var(--border-focused);outline-offset:-2px;}body[data-page="cycle-detail"] .cd-pname{display:flex;align-items:center;gap:var(--space-3);min-width:0;}body[data-page="cycle-detail"] .cd-pname__chev{width:14px;height:14px;color:var(--text-gray-subtlest);flex-shrink:0;transition:transform var(--duration-fast) var(--ease-out);}body[data-page="cycle-detail"] .cd-prow.is-open .cd-pname__chev{transform:rotate(90deg);}body[data-page="cycle-detail"] .cd-th--name{display:flex;align-items:center;gap:var(--space-2);}body[data-page="cycle-detail"] .cd-th-collapseall{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;margin-left:-3px;border:0;background:none;border-radius:var(--radius-2);color:var(--text-gray-subtlest);cursor:pointer;flex-shrink:0;}body[data-page="cycle-detail"] .cd-th-collapseall:hover{background:var(--fill-gray-base-hovered);color:var(--text-gray-subtle);}body[data-page="cycle-detail"] .cd-th-collapseall svg{width:14px;height:14px;transform:rotate(90deg);transition:transform var(--duration-fast) var(--ease-out);}body[data-page="cycle-detail"] .cd-th-collapseall svg.is-closed{transform:rotate(0deg);}body[data-page="cycle-detail"] .cd-pname__no{font-size:11px;font-weight:500;color:var(--text-gray-subtlest);background:var(--surface-gray-strong);
+  border-radius:var(--radius-2);padding:1px 5px;flex-shrink:0;font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-pname__txt{font-size:14px;line-height:20px;letter-spacing:-0.010em;font-weight:500;color:var(--text-gray-base);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}body[data-page="cycle-detail"] .cd-stat{display:flex;align-items:center;gap:var(--space-4);min-width:0;}body[data-page="cycle-detail"] .cd-stat .bdg{flex-shrink:0;}body[data-page="cycle-detail"] .cd-stat__bar{flex:1;min-width:28px;max-width:96px;height:6px;border-radius:var(--radius-full);background:var(--surface-gray-strongest);overflow:hidden;}body[data-page="cycle-detail"] .cd-stat__bar > i{display:block;height:100%;border-radius:var(--radius-full);background:var(--fill-brand-strong-default);}body[data-page="cycle-detail"] .cd-stat__bar.is-full > i{background:var(--text-success);}body[data-page="cycle-detail"] .cd-stat__frac{flex-shrink:0;font-size:14px;color:var(--text-gray-subtle);font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-stat__frac b{font-weight:500;color:var(--text-gray-base);}body[data-page="cycle-detail"] .cd-stat__frac.is-full,body[data-page="cycle-detail"] .cd-stat__frac.is-full b{color:var(--text-success);}body[data-page="cycle-detail"] .cd-knc{text-align:center;}body[data-page="cycle-detail"] .cd-kn{font-size:14px;line-height:20px;letter-spacing:-0.010em;font-weight:400;color:var(--text-gray-subtle);font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-kn b{font-weight:500;color:var(--text-gray-base);}body[data-page="cycle-detail"] .cd-kn.is-zero{color:var(--text-disabled);font-weight:400;}body[data-page="cycle-detail"] .cd-empty-cell{color:var(--text-disabled);font-size:14px;}body[data-page="cycle-detail"] .cd-items{display:none;background:var(--surface-gray-base);padding:var(--space-2) 0 var(--space-4);}body[data-page="cycle-detail"] .cd-item:first-child{border-top:0;}body[data-page="cycle-detail"] .cd-prow.is-open + .cd-items{display:block;}body[data-page="cycle-detail"] .cd-dsub{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-5) var(--space-6) var(--space-2) calc(var(--space-6) + var(--space-7));}body[data-page="cycle-detail"] .cd-items > .cd-dsub:first-child{padding-top:var(--space-4);}body[data-page="cycle-detail"] .cd-dsub__kind{font-size:14px;line-height:20px;letter-spacing:-0.010em;font-weight:500;color:var(--text-gray-base);}body[data-page="cycle-detail"] .cd-dsub__m{font-size:12px;color:var(--text-gray-subtlest);font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-item{display:grid;grid-template-columns:minmax(150px,1.4fr) 66px 66px 66px minmax(120px,1fr);gap:var(--space-5);align-items:center;min-height:38px;padding:0 var(--space-6);cursor:pointer;transition:background var(--duration-instant) var(--ease-out);}body[data-page="cycle-detail"] .cd-item:hover{background:var(--surface-gray-strong);}body[data-page="cycle-detail"] .cd-item:active{background:var(--fill-gray-base-pressed,var(--surface-gray-strongest));}body[data-page="cycle-detail"] .cd-item:focus-visible{outline:2px solid var(--border-focused);outline-offset:-2px;}body[data-page="cycle-detail"] .cd-item__main{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}body[data-page="cycle-detail"] .cd-item__type{flex-shrink:0;}body[data-page="cycle-detail"] .cd-item__name{grid-column:1;display:flex;align-items:baseline;gap:var(--space-3);min-width:0;padding-left:calc(14px + var(--space-3));}body[data-page="cycle-detail"] .cd-item__txt{min-width:0;font-size:14px;line-height:20px;letter-spacing:-0.010em;color:var(--text-gray-base);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}body[data-page="cycle-detail"] .cd-item__meta{flex-shrink:0;font-size:12px;line-height:20px;color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-item__sep{color:var(--border-gray-strong,var(--text-disabled));}body[data-page="cycle-detail"] .cd-item__kc{display:flex;justify-content:center;align-items:center;min-width:0;}body[data-page="cycle-detail"] .cd-item__chk{width:16px;height:16px;color:var(--text-gray-subtle);}body[data-page="cycle-detail"] .cd-item.is-wip .cd-item__chk{color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-item__st{display:flex;align-items:center;min-width:0;}body[data-page="cycle-detail"] .cd-chg__body{display:flex;flex-direction:column;gap:var(--space-10);}body[data-page="cycle-detail"] .cd-chg__list{display:grid;grid-template-columns:104px 1fr;column-gap:var(--space-5);row-gap:var(--space-4);align-items:baseline;}body[data-page="cycle-detail"] .cd-chg__row{display:contents;}body[data-page="cycle-detail"] .cd-chg__field{font-size:12px;line-height:20px;color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-chg__diff{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;min-width:0;}body[data-page="cycle-detail"] .cd-chg__before{font-size:14px;line-height:20px;color:var(--text-gray-subtlest);text-decoration:line-through;font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-chg__arrow{width:12px;height:12px;color:var(--text-gray-subtlest);flex-shrink:0;}body[data-page="cycle-detail"] .cd-chg__after{font-size:14px;line-height:20px;font-weight:500;color:var(--text-gray-base);font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-item__statusbtn{border:0;background:none;padding:0;font-family:var(--font);display:inline-flex;align-items:center;}body[data-page="cycle-detail"] .cd-item.is-wip .cd-item__statusbtn{cursor:pointer;}body[data-page="cycle-detail"] .cd-demo{display:flex;align-items:center;gap:var(--space-3);margin-left:var(--space-3);}body[data-page="cycle-detail"] .cd-more{position:relative;display:inline-flex;}body[data-page="cycle-detail"] .cd-more__menu{position:absolute;top:calc(100% + var(--space-2));right:0;z-index:var(--z-dropdown);min-width:220px;}body[data-page="cycle-detail"] .cd-more__menu[hidden]{display:none;}body[data-page="cycle-detail"] .dt.cd-mintbl{min-width:720px;}body[data-page="cycle-detail"] .dt.cd-mintbl tbody tr{cursor:pointer;}body[data-page="cycle-detail"] .dt.cd-mintbl td.cd-mintbl__date{font-variant-numeric:tabular-nums;white-space:nowrap;}body[data-page="cycle-detail"] .cd-min__empty{padding:56px var(--space-6);text-align:center;color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-mindet{display:flex;flex-direction:column;}body[data-page="cycle-detail"] .cd-mindet__head{margin-bottom:var(--space-8);}body[data-page="cycle-detail"] .cd-mindet__badges{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3);}body[data-page="cycle-detail"] .cd-mindet__title{margin:0;color:var(--text-gray-base);text-wrap:pretty;}body[data-page="cycle-detail"] .cd-mindet__meta{display:grid;grid-template-columns:104px 1fr;column-gap:var(--space-5);row-gap:var(--space-4);align-items:baseline;margin:0 0 var(--space-10);}body[data-page="cycle-detail"] .cd-mindet__m{display:contents;}body[data-page="cycle-detail"] .cd-mindet__m dt{color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-mindet__m dd{margin:0;color:var(--text-gray-base);font-variant-numeric:tabular-nums;}body[data-page="cycle-detail"] .cd-mindet__content{display:flex;flex-direction:column;}body[data-page="cycle-detail"] .cd-mindet__clabel{margin:0 0 var(--space-4);color:var(--text-gray-subtle);}body[data-page="cycle-detail"] .cd-mindet__note{margin:0;white-space:pre-wrap;line-height:1.7;color:var(--text-gray-base);}body[data-page="cycle-detail"] .cd-modalform{display:flex;flex-direction:column;gap:var(--space-7);}body[data-page="cycle-detail"] .cd-modalform .fl .req{color:var(--text-danger);font-weight:500;margin-left:2px;}body[data-page="cycle-detail"] .cd-modalform .fld{flex:1;}body[data-page="cycle-detail"] .cd-modal-msg{color:var(--text-gray-subtle);line-height:1.6;}body[data-page="cycle-detail"] .cd-modal-msg b{color:var(--text-gray-base);font-weight:500;}body[data-page="cycle-detail"] .cd-frow{display:flex;gap:var(--space-6);}body[data-page="cycle-detail"] .cal-nav-ic{width:16px;height:16px;}body[data-page="cycle-detail"] .cal-hdr-ic{width:14px;height:14px;}body[data-page="cycle-detail"] .dp-dropdown .cal{width:252px;}body[data-page="cycle-detail"] .cd-modalform .ta{width:100%;resize:vertical;}body[data-page="cycle-detail"] .cd-modalform .sec-msg{margin:0;}body[data-page="cycle-detail"] .cd-rvres{display:flex;flex-wrap:wrap;gap:var(--space-2);}body[data-page="cycle-detail"] .cd-rvres .chip{cursor:pointer;}body[data-page="cycle-detail"] .modal-icon.brand{color:var(--text-brand);}body[data-page="cycle-detail"] .cd-approve-meta{margin-top:var(--space-5);border:1px solid var(--border-gray);border-radius:var(--radius-3);overflow:hidden;}body[data-page="cycle-detail"] .cd-approve-row{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-5);}body[data-page="cycle-detail"] .cd-approve-row+.cd-approve-row{border-top:1px solid var(--border-gray);}body[data-page="cycle-detail"] .cd-approve-k{flex-shrink:0;width:72px;color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-approve-v{color:var(--text-gray-base);}body[data-page="cycle-detail"] .cd-modal-sub{margin-top:var(--space-4);color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-rcpt{display:flex;flex-direction:column;gap:var(--space-5);border:1px solid var(--border-gray);border-radius:var(--radius-4);padding:var(--space-5);}body[data-page="cycle-detail"] .cd-rcpt__line{display:flex;align-items:flex-start;gap:var(--space-4);}body[data-page="cycle-detail"] .cd-rcpt__line + .cd-rcpt__line{padding-top:var(--space-6);border-top:1px solid var(--border-gray);}body[data-page="cycle-detail"] .cd-rcpt__lb{flex:0 0 36px;padding-top:5px;color:var(--text-gray-subtlest);font-weight:500;}body[data-page="cycle-detail"] .cd-rcpt .pfield{position:relative;flex:1;min-width:0;}body[data-page="cycle-detail"] .pfield{position:relative;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);}body[data-page="cycle-detail"] .cd-rcpt .pf-trig{gap:var(--space-2);}body[data-page="cycle-detail"] .cd-rcpt .pfield.is-open .pf-trig{background:var(--fill-active-default);color:var(--text-brand);}body[data-page="cycle-detail"] .tag-dismissible .tag-text{display:inline-flex;align-items:baseline;min-width:0;}body[data-page="cycle-detail"] .tag-dismissible .tag-name{color:var(--text-gray-base);font-weight:500;}body[data-page="cycle-detail"] .tag-dismissible .tag-meta{color:var(--text-gray-subtlest);font-weight:400;}body[data-page="cycle-detail"] .tag-dismissible .tag-meta::before{content:"/";margin:0 var(--space-2);color:var(--text-disabled);}body[data-page="cycle-detail"] .cd-pf-pop{position:fixed;z-index:var(--z-dropdown,9000);width:300px;max-height:300px;
+  display:flex;flex-direction:column;background:var(--surface-gray-base);border:1px solid var(--border-gray);
+  border-radius:var(--radius-4);box-shadow:var(--shadow-20);overflow:hidden;}body[data-page="cycle-detail"] .cd-pf-search{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--border-gray);color:var(--text-gray-subtlest);flex-shrink:0;}body[data-page="cycle-detail"] .cd-pf-search input{flex:1;min-width:0;border:none;outline:none;background:none;font-family:var(--font);font-size:14px;line-height:20px;color:var(--text-gray-base);}body[data-page="cycle-detail"] .cd-pf-results{flex:1;min-height:0;overflow-y:auto;padding:var(--space-2);}body[data-page="cycle-detail"] .cd-pf-empty{padding:var(--space-6);text-align:center;color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-pi{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:36px;padding:var(--space-2) var(--space-3);
+  border:none;background:none;border-radius:var(--radius-2);cursor:pointer;text-align:left;}body[data-page="cycle-detail"] .cd-pi:hover:not(:disabled){background:var(--fill-gray-base-hovered);}body[data-page="cycle-detail"] .cd-pi:disabled{cursor:default;}body[data-page="cycle-detail"] .cd-pi__main{display:flex;flex-direction:column;min-width:0;gap:1px;}body[data-page="cycle-detail"] .cd-pi__name{font-size:14px;line-height:20px;color:var(--text-gray-base);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}body[data-page="cycle-detail"] .cd-pi__meta{font-size:11px;line-height:14px;color:var(--text-gray-subtlest);}body[data-page="cycle-detail"] .cd-pi__ck{margin-left:auto;flex-shrink:0;color:var(--text-brand);}body[data-page="cycle-detail"] .cd-pi.on .cd-pi__name{font-weight:500;color:var(--text-brand);}
+
+@media (max-width:760px){body[data-page="cycle-detail"] .cd-head__act{width:100%;}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   워크플로 스테퍼 (v5, 2026-07) — 결정적 레이아웃 재작성
+   · 노드 수직위치를 고정 밴드로 고정 → 연결선이 상태와 무관하게 항상 정렬
+   · 날짜 유무와 관계없이 히트영역 폭 고정 → 호버 배경이 흔들리지 않음
+   · 계획일 수정은 사이드시트가 아니라 노드 팝오버 인라인
+   ═══════════════════════════════════════════════════════════════ */
+body[data-page="cycle-detail"] .cd-wf{overflow:visible;position:relative;}
+
+/* 범례 — 우상단 2줄(미정은 생략). 계획일=블랙 · 실적일=브랜드 */
+body[data-page="cycle-detail"] .cd-wf__legend{display:flex;flex-direction:row;align-items:center;gap:var(--space-5);margin-left:auto;pointer-events:none;}
+body[data-page="cycle-detail"] .cd-wf__lg{display:inline-flex;align-items:center;gap:var(--space-2);color:var(--text-gray-subtle);}
+body[data-page="cycle-detail"] .cd-wf__lg i{width:8px;height:8px;border-radius:var(--radius-1);flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-wf__lg.is-plan i{background:var(--text-gray-base);}
+body[data-page="cycle-detail"] .cd-wf__lg.is-actual i{background:var(--text-brand);}
+
+/* 헤더: 회차 전환 세그먼트 전용(있을 때만 렌더) */
+body[data-page="cycle-detail"] .cd-wf__head{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-6) var(--space-7) 0;}
+
+/* 회차 전환 세그먼트(있을 때만) */
+body[data-page="cycle-detail"] .cd-wf__rounds{display:flex;align-items:center;gap:var(--space-3);}
+body[data-page="cycle-detail"] .cd-wf__rounds-lb{color:var(--text-gray-subtlest);}
+
+/* 스텝 레일: 동일폭 컬럼 6개, 연결선은 각 컬럼의 ::after로 결정적으로 그림. 컬럼 최소폭 미만이면 가로 스크롤(배지가 옆 칼럼을 덮지 않도록) */
+body[data-page="cycle-detail"] .cd-wf__steps{display:block;padding:var(--space-8) var(--space-7) var(--space-7);overflow-x:auto;overflow-y:visible;}
+body[data-page="cycle-detail"] .cd-wf__step{display:flex;align-items:flex-start;}
+body[data-page="cycle-detail"] .cd-wf__item{flex:1 1 0;min-width:116px;width:auto;position:relative;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;padding-top:6px;}
+body[data-page="cycle-detail"] .cd-wf__item.is-open{z-index:var(--z-dropdown);}
+
+/* 연결선 — 노드 수직 중심(고정 46px)에 그림. 완료 구간은 브랜드, 예정 구간은 그레이 */
+body[data-page="cycle-detail"] .cd-wf__item.has-line::after{content:"";position:absolute;top:23px;left:50%;width:100%;height:2px;background:var(--border-gray);z-index:0;}
+body[data-page="cycle-detail"] .cd-wf__item.is-done.has-line::after{background:var(--fill-brand-strong-default);}
+body[data-page="cycle-detail"] .cd-wf__item.has-skipline::after{background:repeating-linear-gradient(90deg,var(--border-gray) 0 5px,transparent 5px 9px);}
+
+/* 노드 히트영역: 폭 고정 → 호버 배경이 상태와 무관하게 동일 */
+body[data-page="cycle-detail"] .cd-wf__nodebtn{position:relative;z-index:1;width:100%;max-width:120px;margin:calc((var(--space-8) + var(--space-2)) * -1) auto 0;display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:0;padding:calc(var(--space-9) + var(--space-2)) 8px 8px;border-radius:var(--radius-4);font-family:var(--font);cursor:pointer;transition:background var(--duration-fast,120ms) var(--ease-out);}
+body[data-page="cycle-detail"] .cd-wf.is-readonly .cd-wf__nodebtn{cursor:default;}
+/* 호버 — 노드·단계명·날짜 + 위 배지까지 포함한 컬럼 컨테이너를 먹거(EDS는 불투명이나 오우너 지시로 은은한 블랙 오퍼시티 사용). 노드 버튼 padding-top+음수 margin으로 박스를 배지 위까지 확장 */
+body[data-page="cycle-detail"] .cd-wf:not(.is-readonly) .cd-wf__nodebtn:hover{background:rgba(17,24,39,0.05);}
+body[data-page="cycle-detail"] .cd-wf:not(.is-readonly) .cd-wf__nodebtn:hover .cd-wf__lb{color:var(--text-gray-base);}
+body[data-page="cycle-detail"] .cd-wf:not(.is-readonly) .cd-wf__nodebtn:hover .cd-wf__val:not(.is-actual){color:var(--text-gray-base);}
+body[data-page="cycle-detail"] .cd-wf__nodebtn:focus-visible{outline:2px solid var(--border-focused);outline-offset:2px;}
+
+/* 단계명(노드 아래) — 고정 높이 밴드 */
+body[data-page="cycle-detail"] .cd-wf__lb{height:20px;line-height:20px;margin:var(--space-4) 0 0;color:var(--text-gray-subtle);font-weight:500;white-space:nowrap;}
+body[data-page="cycle-detail"] .cd-wf__item.is-done .cd-wf__lb{color:var(--text-gray-base);}
+body[data-page="cycle-detail"] .cd-wf__item.is-current .cd-wf__lb{color:var(--text-brand);font-weight:600;}
+body[data-page="cycle-detail"] .cd-wf__item.is-skip .cd-wf__lb{color:var(--text-disabled);text-decoration:line-through;}
+
+/* 노드행(고정 높이) + D-day/지연 배지 오버레이 */
+body[data-page="cycle-detail"] .cd-wf__noderow{position:relative;display:inline-flex;align-items:center;justify-content:center;}
+/* D-day/지연·재리뷰 배지 — 모두 노드(원) 바로 위, 가운데 정렬로 통일 */
+body[data-page="cycle-detail"] .cd-wf__pin{position:absolute;left:50%;transform:translateX(-50%);top:-12px;height:18px;padding:0 6px;font-weight:600;white-space:nowrap;z-index:3;pointer-events:none;}
+
+/* 날짜(아래) — 원 중심 정렬. D-day/편차 배지는 날짜 오른쪽에 비대칭 부착(날짜 중심 유지) */
+body[data-page="cycle-detail"] .cd-wf__dateline{display:flex;align-items:center;justify-content:center;height:18px;margin-top:var(--space-2);}
+body[data-page="cycle-detail"] .cd-wf__valwrap{position:relative;display:inline-flex;align-items:center;}
+body[data-page="cycle-detail"] .cd-wf__val{line-height:18px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text-gray-base);}
+body[data-page="cycle-detail"] .cd-wf__val.is-actual{color:var(--text-brand);font-weight:500;}
+body[data-page="cycle-detail"] .cd-wf__val.is-muted{color:var(--text-gray-base);}
+body[data-page="cycle-detail"] .cd-wf__val.is-none{color:var(--text-disabled);}
+
+/* 현재 단계 인라인 트리거(tonal) — 화면당 하나, 노드 아래 */
+body[data-page="cycle-detail"] .cd-wf__cta{position:relative;z-index:1;margin-top:var(--space-4);white-space:nowrap;}
+
+/* 일정 팝오버 — 노드 클릭 시 계획/실적 보기 + 인라인 계획일 수정 */
+body[data-page="cycle-detail"] .cd-wf__pop{position:fixed;transform:translateX(-50%);z-index:var(--z-dropdown,60);width:300px;text-align:left;background:var(--surface-gray-base);border:1px solid var(--border-gray);border-radius:var(--radius-4);box-shadow:var(--shadow-20);padding:var(--space-5);}
+/* 수정 가능 노드 — 가로 2단: (좌) 단계·일정 설명 / (우) 평면화된 달력. 닫기 버튼 없음(밖클릭·Esc·선택으로 닫힘) */
+body[data-page="cycle-detail"] .cd-wf__pop--wide{display:flex;gap:var(--space-6);align-items:flex-start;width:auto;}
+body[data-page="cycle-detail"] .cd-wf__pop--narrow{width:200px;}
+body[data-page="cycle-detail"] .cd-wf__pop-side{width:168px;flex-shrink:0;display:flex;flex-direction:column;}
+body[data-page="cycle-detail"] .cd-wf__pop-info{display:flex;flex-direction:column;gap:var(--space-1);}
+body[data-page="cycle-detail"] .cd-wf__pop-cal{margin:0;}
+body[data-page="cycle-detail"] .cd-wf__pop-cal .cal{width:100%;border:0;box-shadow:none;background:none;}
+body[data-page="cycle-detail"] .cd-wf__pop-hd{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);}
+body[data-page="cycle-detail"] .cd-wf__pop-dot{width:8px;height:8px;border-radius:var(--radius-full);background:var(--border-interactive-default);flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-wf__pop-dot.is-current{background:var(--fill-brand-strong-default);}
+body[data-page="cycle-detail"] .cd-wf__pop-dot.is-done{background:var(--text-brand);}
+body[data-page="cycle-detail"] .cd-wf__pop-hd b{font-weight:700;}
+body[data-page="cycle-detail"] .cd-wf__pop-st{margin-left:auto;color:var(--text-gray-subtlest);}
+body[data-page="cycle-detail"] .cd-wf__pop-row{display:flex;justify-content:space-between;align-items:center;color:var(--text-gray-subtle);font-size:13px;line-height:18px;margin-bottom:var(--space-2);}
+body[data-page="cycle-detail"] .cd-wf__pop-row span{color:var(--text-gray-subtlest);}
+body[data-page="cycle-detail"] .cd-wf__pop-row b{color:var(--text-gray-base);font-weight:500;font-variant-numeric:tabular-nums;}
+body[data-page="cycle-detail"] .cd-wf__pop-row b.is-none{color:var(--text-disabled);font-weight:400;}
+body[data-page="cycle-detail"] .cd-wf__pop-edit{margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--border-gray);display:flex;flex-direction:column;gap:0;}
+body[data-page="cycle-detail"] .cd-wf__pop-editlb{color:var(--text-gray-subtle);font-weight:500;margin-bottom:var(--space-2);}
+body[data-page="cycle-detail"] .cd-wf__pop-lb{color:var(--text-gray-subtle);}
+body[data-page="cycle-detail"] .cd-wf__pop-hint{margin:var(--space-1) 0 0;color:var(--text-gray-subtlest);}
+body[data-page="cycle-detail"] .cd-wf__pop-foot{display:flex;gap:var(--space-3);margin-top:var(--space-4);}
+body[data-page="cycle-detail"] .cd-wf__pop-foot .btn{flex:1;}
+
+/* (재리뷰·판정 배지는 D-day와 동일한 .cd-wf__pin 스타일·슬롯을 공유 — 노드당 하나만 렌더) */
+
+/* ── 현황: 필터 팝오버 + 독려 메일 (컨트롤 바) ── */
+/* 공통 필터 패턴(차수 관리와 동일): 필터 버튼 + 팝오버 + Chip 토글 그룹 + 적용 pill */
+body[data-page="cycle-detail"] .cd-filter{position:relative;display:inline-flex;flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-filter__scrim{position:fixed;inset:0;z-index:var(--z-dropdown);}
+body[data-page="cycle-detail"] .cd-filter__panel{position:absolute;top:calc(100% + var(--space-2));left:0;z-index:calc(var(--z-dropdown) + 1);width:300px;max-width:92vw;background:var(--surface-gray-base);border:1px solid var(--border-gray);border-radius:var(--radius-4);box-shadow:var(--shadow-30);padding:var(--space-6);}
+body[data-page="cycle-detail"] .cd-fgroup + .cd-fgroup{margin-top:var(--space-6);}
+body[data-page="cycle-detail"] .cd-fscope{display:block;font-weight:600;color:var(--text-gray-subtle);}
+body[data-page="cycle-detail"] .cd-fscope + .cd-fgroup{margin-top:var(--space-4);}
+body[data-page="cycle-detail"] .cd-fsep{height:1px;background:var(--border-gray);margin:var(--space-6) 0;}
+body[data-page="cycle-detail"] .cd-fgroup__lb{display:block;font-size:11px;line-height:16px;letter-spacing:0.02em;font-weight:500;text-transform:uppercase;color:var(--text-gray-subtlest);margin-bottom:var(--space-3);}
+body[data-page="cycle-detail"] .cd-fpills{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;}
+body[data-page="cycle-detail"] .cd-pill{flex-shrink:0;color:var(--text-gray-base);}
+body[data-page="cycle-detail"] .cd-pill__lb{color:var(--text-gray-subtlest);margin-right:var(--space-2);font-weight:400;}
+body[data-page="cycle-detail"] .cd-fclear{flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-fcount{font-size:11px;font-weight:700;flex-shrink:0;}
+/* 독려 대상 수 배지 (독려 메일 버튼 내부 인라인 카운트) */
+body[data-page="cycle-detail"] .cd-fbadge{margin-left:var(--space-2);min-width:16px;height:16px;padding:0 var(--space-2);border-radius:var(--radius-full);background:var(--fill-brand-strong-default);color:var(--text-inverse);font-size:11px;line-height:16px;font-weight:500;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;}
+
+/* 공정 행 담당자 라벨 */
+body[data-page="cycle-detail"] .cd-pname__lead{margin-left:var(--space-3);font-size:12px;line-height:16px;color:var(--text-gray-subtlest);white-space:nowrap;}
+body[data-page="cycle-detail"] .cd-prow.is-locked{cursor:default;}
+body[data-page="cycle-detail"] .cd-empty{padding:var(--space-8) var(--space-6);text-align:center;color:var(--text-gray-subtlest);font-size:14px;}
+
+/* ── 독려 메일 모달 ── */
+body[data-page="cycle-detail"] .cd-nudge__lead{margin:0 0 var(--space-5);color:var(--text-gray-subtle);}
+body[data-page="cycle-detail"] .cd-nudge__list{display:flex;flex-direction:column;border:1px solid var(--border-gray);border-radius:var(--radius-4);overflow:hidden;margin-bottom:var(--space-6);}
+body[data-page="cycle-detail"] .cd-nudge__row{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--border-gray);cursor:pointer;}
+body[data-page="cycle-detail"] .cd-nudge__row:last-child{border-bottom:none;}
+body[data-page="cycle-detail"] .cd-nudge__row.is-off{opacity:.5;}
+body[data-page="cycle-detail"] .cd-nudge__who{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+body[data-page="cycle-detail"] .cd-nudge__nm{font-size:14px;line-height:20px;font-weight:500;color:var(--text-gray-base);display:flex;align-items:baseline;gap:var(--space-3);}
+body[data-page="cycle-detail"] .cd-nudge__tt{font-size:12px;font-weight:400;color:var(--text-gray-subtlest);}
+body[data-page="cycle-detail"] .cd-nudge__pr{font-size:12px;line-height:16px;color:var(--text-gray-subtle);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+body[data-page="cycle-detail"] .cd-nudge__cnt{flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-nudge__msglb{display:block;margin-bottom:var(--space-3);color:var(--text-gray-subtle);font-weight:500;}
+body[data-page="cycle-detail"] .cd-nudge__body{display:grid;grid-template-columns:1fr 320px;gap:var(--space-7);align-items:start;}
+body[data-page="cycle-detail"] .cd-nudge__col{display:flex;flex-direction:column;min-width:0;}
+body[data-page="cycle-detail"] .cd-nudge__col .cd-nudge__list{max-height:400px;overflow-y:auto;margin-bottom:0;}
+body[data-page="cycle-detail"] .cd-nudge__col--msg .ta{flex:1;min-height:400px;}
+
+/* ── 승인 요청 모달 (1단: 결재선 · 변경 요약+주요 변경점 · 본문) ── */
+body[data-page="cycle-detail"] .cd-appr{display:flex;flex-direction:column;gap:var(--space-8);}
+body[data-page="cycle-detail"] .cd-appr__sec{display:flex;flex-direction:column;gap:var(--space-4);min-width:0;}
+body[data-page="cycle-detail"] .cd-appr__sec--merged{gap:var(--space-3);}
+body[data-page="cycle-detail"] .cd-appr__hd,
+body[data-page="cycle-detail"] .cd-appr__subhd{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-appr__title{color:var(--text-gray-base);font-weight:600;}
+body[data-page="cycle-detail"] .cd-appr__note{color:var(--text-gray-subtlest);font-weight:400;}
+/* 좌 — 결재선 */
+body[data-page="cycle-detail"] .cd-appr__basis{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-5) var(--space-6);border:1px solid var(--border-gray);border-radius:var(--radius-4);background:var(--surface-gray-strong);flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-appr__basisrow{display:flex;align-items:baseline;gap:var(--space-6);}
+body[data-page="cycle-detail"] .cd-appr__basisrow .k{color:var(--text-gray-subtlest);flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-appr__basisrow .v{color:var(--text-gray-base);font-weight:500;min-width:0;}
+body[data-page="cycle-detail"] .cd-appr__basismeta{color:var(--text-gray-subtlest);font-weight:400;}
+/* 우 — 변경 건수 요약 */
+body[data-page="cycle-detail"] .cd-appr__sum{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-appr__stat{display:flex;flex-direction:column;gap:2px;padding:var(--space-4) var(--space-5);border:1px solid var(--border-gray);border-radius:var(--radius-4);}
+body[data-page="cycle-detail"] .cd-appr__statn{color:var(--text-gray-base);font-variant-numeric:tabular-nums;line-height:1.15;}
+body[data-page="cycle-detail"] .cd-appr__statn.is-new{color:var(--text-brand);}
+body[data-page="cycle-detail"] .cd-appr__statk{color:var(--text-gray-subtle);}
+/* 우 — 주요 변경점 리스트: 남은 높이를 모두 채우고 내부 스크롤, 행 구분선 없음 */
+body[data-page="cycle-detail"] .cd-appr__list{max-height:260px;overflow-y:auto;border:1px solid var(--border-gray);border-radius:var(--radius-4);padding:var(--space-3);display:flex;flex-direction:column;gap:2px;}
+body[data-page="cycle-detail"] .cd-appr__row{display:flex;align-items:flex-start;gap:var(--space-4);padding:var(--space-4) var(--space-4);border-radius:var(--radius-3);}
+body[data-page="cycle-detail"] .cd-appr__row:hover{background:var(--surface-gray-strong);}
+body[data-page="cycle-detail"] .cd-appr__rowmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+body[data-page="cycle-detail"] .cd-appr__rowtop{display:flex;align-items:baseline;gap:var(--space-3);min-width:0;}
+body[data-page="cycle-detail"] .cd-appr__iname{color:var(--text-gray-base);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1;}
+body[data-page="cycle-detail"] .cd-appr__pname{color:var(--text-gray-subtlest);flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-appr__chg{color:var(--text-gray-subtle);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+body[data-page="cycle-detail"] .cd-appr__kind{flex-shrink:0;margin-top:2px;}
+body[data-page="cycle-detail"] .cd-appr__empty{margin:auto;text-align:center;color:var(--text-gray-subtlest);padding:var(--space-8);}
+body[data-page="cycle-detail"] .cd-mindet__att{display:flex;flex-direction:column;gap:var(--space-1);}
+
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ *  회의록 · 결재 기록 테이블 / 상세 사이드시트 (SideSheet 본문)
+ *  주의: 이 블록은 한때 스코프 CSS에서 누락되어 무스타일로 렌더링되고 있었음 — 복원 + 라벨 컬러(subtle)로 표준화.
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+body[data-page="cycle-detail"] .dt.cd-mintbl{min-width:720px;}
+body[data-page="cycle-detail"] .dt.cd-mintbl tbody tr{cursor:pointer;}
+body[data-page="cycle-detail"] .dt.cd-mintbl td.cd-mintbl__date{font-variant-numeric:tabular-nums;white-space:nowrap;}
+body[data-page="cycle-detail"] .cd-min__empty{padding:56px var(--space-6);text-align:center;color:var(--text-gray-subtlest);}
+
+/* 회의록/변경분 상세 — 헤더(배지+제목) / 메타 요약(카드) / 본문 섹션 3단 위계 */
+body[data-page="cycle-detail"] .cd-mindet{display:flex;flex-direction:column;}
+body[data-page="cycle-detail"] .cd-mindet__head{margin-bottom:var(--space-8);}
+body[data-page="cycle-detail"] .cd-mindet__badges{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-3);}
+body[data-page="cycle-detail"] .cd-mindet__title{margin:0;color:var(--text-gray-base);text-wrap:pretty;}
+/* 메타 속성 리스트는 EDS 공용 .ss-proplist(components.css) 사용 — 박스/배경 없이 플랫하게 통일 */
+/* 섹션은 EDS 공용 .ss-section/.ss-section__title 사용 — 구분선 없이 여백만으로 위계 통일(components.css) */
+body[data-page="cycle-detail"] .cd-mindet__note{margin:0;white-space:pre-wrap;color:var(--text-gray-base);}
+
+/* 변경 내역 행(필드명 · 이전값 → 이후값) — diff 리스트 */
+body[data-page="cycle-detail"] .cd-chg__body{display:flex;flex-direction:column;gap:var(--space-6);margin-top:var(--space-10);}
+body[data-page="cycle-detail"] .cd-chg__list{display:flex;flex-direction:column;}
+body[data-page="cycle-detail"] .cd-chg__row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-top:1px solid var(--border-gray);}
+body[data-page="cycle-detail"] .cd-chg__row:first-child{border-top:0;}
+body[data-page="cycle-detail"] .cd-chg__field{flex-shrink:0;color:var(--text-gray-subtle);}
+body[data-page="cycle-detail"] .cd-chg__diff{display:flex;align-items:baseline;gap:var(--space-3);min-width:0;justify-content:flex-end;text-align:right;}
+body[data-page="cycle-detail"] .cd-chg__before{color:var(--text-gray-subtlest);text-decoration:line-through;text-decoration-color:var(--border-gray-strong);}
+body[data-page="cycle-detail"] .cd-chg__arrow{color:var(--text-gray-subtlest);flex-shrink:0;}
+body[data-page="cycle-detail"] .cd-chg__after{color:var(--text-gray-base);}
+
+/* ── 모달/시트 폼 공용 필드 ── */
+body[data-page="cycle-detail"] .cd-modalform{display:flex;flex-direction:column;gap:var(--space-6);}
+body[data-page="cycle-detail"] .cd-modalform .fl .req{color:var(--text-danger);font-weight:500;margin-left:2px;}
+body[data-page="cycle-detail"] .cd-modalform .fld{flex:1;}
+body[data-page="cycle-detail"] .cd-modalform .ta{width:100%;resize:vertical;}
+body[data-page="cycle-detail"] .cd-modalform .sec-msg{margin:0;}
+body[data-page="cycle-detail"] .cd-modal-msg{color:var(--text-gray-subtle);}
+body[data-page="cycle-detail"] .cd-modal-msg b{color:var(--text-gray-base);font-weight:500;}
+body[data-page="cycle-detail"] .cd-frow{display:flex;gap:var(--space-5);}
+body[data-page="cycle-detail"] .cd-wf__advance{gap:var(--space-2);}
+body[data-page="cycle-detail"] .dp-dropdown .cal{width:252px;}
+
+/* 승인 요청 확인 모달 — 근거/다음 결재 메타 */
+body[data-page="cycle-detail"] .cd-approve-meta{margin-top:var(--space-5);border:1px solid var(--border-gray);border-radius:var(--radius-3);overflow:hidden;}
+body[data-page="cycle-detail"] .cd-approve-row{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-5);}
+body[data-page="cycle-detail"] .cd-approve-row+.cd-approve-row{border-top:1px solid var(--border-gray);}
+body[data-page="cycle-detail"] .cd-approve-k{flex-shrink:0;width:72px;color:var(--text-gray-subtle);}
+body[data-page="cycle-detail"] .cd-approve-v{color:var(--text-gray-base);}
+body[data-page="cycle-detail"] .cd-modal-sub{margin-top:var(--space-4);color:var(--text-gray-subtlest);}
+
+/* 회의록 — 리뷰 결과 선택(단일 선택 칩) */
+body[data-page="cycle-detail"] .cd-rvres{display:flex;flex-wrap:wrap;gap:var(--space-2);}
+body[data-page="cycle-detail"] .cd-rvres .chip{cursor:pointer;}
+
+/* 수신 · 참조 토큰 필드 */
+body[data-page="cycle-detail"] .cd-rcpt{display:flex;flex-direction:column;gap:var(--space-3);border:1px solid var(--border-gray);border-radius:var(--radius-4);padding:var(--space-5);}
+body[data-page="cycle-detail"] .cd-rcpt__line{display:flex;align-items:flex-start;gap:var(--space-4);}
+body[data-page="cycle-detail"] .cd-rcpt__line + .cd-rcpt__line{padding-top:var(--space-4);border-top:1px solid var(--border-gray);}
+body[data-page="cycle-detail"] .cd-rcpt__lb{flex:0 0 36px;padding-top:5px;color:var(--text-gray-subtle);font-weight:500;}
+body[data-page="cycle-detail"] .cd-rcpt .pfield{position:relative;flex:1;min-width:0;}
+body[data-page="cycle-detail"] .cd-rcpt .pf-trig{gap:var(--space-2);}
+body[data-page="cycle-detail"] .cd-rcpt .pfield.is-open .pf-trig{background:var(--fill-active-default);color:var(--text-brand);}

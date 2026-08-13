@@ -1,0 +1,102 @@
+/* 페이지 컨테이너 */
+.ccyc-wrap{max-width:var(--w-narrow);padding-bottom:var(--space-8);}
+.ccyc-crumb{margin-bottom:var(--space-5);}
+.crumb__cur{color:var(--text-gray-base);}
+.ccyc-head{margin-bottom:var(--space-11);display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-6);}
+.ccyc-head__main{min-width:0;}
+.ccyc-demo{display:flex;align-items:center;gap:var(--space-3);flex-shrink:0;}
+.ccyc-demo__lb{color:var(--text-gray-subtlest);}
+.ccyc-head__title{margin:0;}
+.ccyc-head__desc{margin:var(--space-4) 0 0;font-size:14px;line-height:24px;letter-spacing:-0.010em;color:var(--text-gray-subtle);max-width:none;text-wrap:pretty;}
+.ccyc-form{max-width:none;display:flex;flex-direction:column;gap:var(--space-11);}
+.ccyc-view .req{color:var(--text-danger);font-weight:500;margin-left:2px;}
+.ccyc-view .sc svg{width:16px;height:16px;display:block;}
+.ccyc-view .si .pav{margin-right:var(--space-1);}
+
+/* 섹션 — 좌측 제목 + 우측 필드 (설정 폼 패턴). 그룹 간 간격은 .ccyc-form 의 gap 이 담당(동일) */
+.fsec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--space-8);}
+.fsec__title{margin:0;font-size:16px;line-height:24px;letter-spacing:-0.012em;font-weight:700;color:var(--text-gray-base);}
+.fsec__desc{margin:var(--space-3) 0 0;font-size:12px;line-height:18px;letter-spacing:-0.005em;color:var(--text-gray-subtle);max-width:220px;text-wrap:pretty;}
+.fsec__body{display:flex;flex-direction:column;gap:var(--space-7);}
+/* 필드 폭 스케일 — 페이지가 full/narrow 2단이듯, 필드는 '입력 내용' 길이에 맞춘 3단만 쓴다.
+   short=날짜·코드, med=이름·선택, long=제목·문장형. 기본(무클래스)은 long. */
+.fsec__body .fld > .inp-wrap,.fsec__body .fld > .sw{max-width:520px;}
+.fsec__body .fld.f-med  > .inp-wrap,.fsec__body .fld.f-med  > .sw{max-width:340px;}
+.fsec__body .fld.f-short > .inp-wrap,.fsec__body .fld.f-short > .sw{max-width:180px;}
+
+/* 일정 — 블록 전체 폭을 구분명/제품 필드(520px)와 맞추고, 세 날짜를 그 안에서 균등 분할(우측 끝선 정렬) */
+.ncyc__dates{display:flex;gap:var(--space-5);max-width:520px;}
+.ncyc__dates .fld{flex:1;min-width:0;}
+
+/* 사람 토큰 (간사 · 전문위원) */
+.ptokens{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);}
+.pav{width:20px;height:20px;border-radius:var(--radius-full);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:var(--fill-active-default);color:var(--text-brand);font-size:11px;line-height:14px;font-weight:500;}
+.tag-dismissible .tag-text{display:inline-flex;align-items:baseline;min-width:0;}
+.tag-dismissible .tag-name{color:var(--text-gray-base);font-weight:500;}
+.tag-dismissible .tag-meta{color:var(--text-gray-subtlest);font-weight:400;}
+.tag-dismissible .tag-meta::before{content:"/";margin:0 var(--space-2);color:var(--text-disabled);}
+/* 셀/필드 폭에 가둬 말줄임 — 이름은 유지, 소속(meta)만 잘라 이웃 열 침범(겹침) 방지 */
+.tag-dismissible{min-width:0;max-width:100%;}
+.tag-dismissible .tag-name{white-space:nowrap;flex-shrink:0;}
+.tag-dismissible .tag-meta{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tag-dismissible .ic-close{flex-shrink:0;}
+/* ── 인물 검색 피커 + 라인폼 ── */
+.pfield{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);}
+.pf-trig{gap:var(--space-2);}
+.pfield.is-open .pf-trig{background:var(--fill-active-default);color:var(--text-brand);}
+.pf-plus{width:14px;height:14px;flex-shrink:0;}
+.pfield[data-mode="single"]:has(.tag) .pf-trig{display:none;}
+/* 위치는 JS에서 트리거(.pf-trig) 기준 fixed로 계산 — CSS는 top/left를 지정하지 않는다(컨테이너 앵커 금지, cd-pf-pop과 동일 규칙). */
+.sd.pf-pop{position:fixed;right:auto;width:300px;max-height:296px;}
+.pfield.is-open .pf-pop.sd-rich{display:flex;}
+.pf-results-wrap{flex:1 1 auto;min-height:0;overflow-y:auto;}
+.pf-results{padding:var(--space-2);}
+.pi{display:flex;align-items:center;gap:var(--space-3);min-height:36px;padding:var(--space-2) var(--space-3);border-radius:var(--radius-2);cursor:pointer;}
+.pi:hover{background:var(--fill-gray-base-hovered);}
+.pi__main{display:flex;flex-direction:column;min-width:0;gap:1px;}
+.pi__name{font-size:14px;line-height:20px;color:var(--text-gray-base);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pi__meta{font-size:11px;line-height:14px;color:var(--text-gray-subtlest);}
+.pi__ck{margin-left:auto;flex-shrink:0;color:var(--text-brand);display:none;}
+.pi__ck svg{width:14px;height:14px;}
+.pi.on .pi__ck{display:flex;}
+.pi.on .pi__name{font-weight:500;color:var(--text-brand);}
+/* 상단 역할 — 인라인 정의형 행 */
+.org-list{display:flex;flex-direction:column;gap:var(--space-3);}
+.org-row{display:flex;align-items:center;gap:var(--space-5);min-height:32px;}
+.org-row__lb{flex:0 0 88px;font-size:12px;font-weight:500;color:var(--text-gray-subtlest);}
+.org-row__val{flex:1;min-width:0;}
+.org-row__val .pfield{gap:var(--space-2);}
+/* 공정 매트릭스 — 경량(박스·닷 없이 헤어라인 행) */
+.pmatrix{display:flex;flex-direction:column;gap:var(--space-2);}
+.pmatrix__row{display:grid;grid-template-columns:112px minmax(160px,260px) minmax(0,1fr);gap:var(--space-4);align-items:start;min-height:30px;}
+.pmatrix__head{margin-bottom:var(--space-2);}
+.pmatrix__h{font-size:12px;font-weight:500;color:var(--text-gray-subtlest);}
+.pmatrix__proc{font-size:12px;font-weight:500;color:var(--text-gray-subtlest);padding-top:var(--space-2);}
+.pmatrix__cell{min-width:0;}
+.pmatrix__cell .pfield{gap:var(--space-2);}
+.ccyc-view .fld .ptokens:not(:empty){margin-bottom:var(--space-2);}
+.ccyc-view .st{overflow:hidden;}
+
+/* 공정별 리더/담당 표 */
+.ptable{border:1px solid var(--border-gray);border-radius:var(--radius-3);overflow:hidden;background:var(--surface-gray-base);}
+.ptable__row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 28px;gap:var(--space-5);align-items:center;padding:var(--space-4) var(--space-5);}
+.ptable__row + .ptable__row,.ptable__add{border-top:1px solid var(--border-gray);}
+.ptable__head{padding-top:var(--space-3);padding-bottom:var(--space-3);background:var(--surface-gray-strong);}
+.ptable__h{font-size:11px;line-height:14px;letter-spacing:0.02em;text-transform:uppercase;font-weight:500;color:var(--text-gray-subtlest);}
+.ptable__proc{display:inline-flex;align-items:center;gap:var(--space-3);font-size:14px;line-height:20px;font-weight:500;color:var(--text-gray-base);}
+.ptable__proc .pdot{width:8px;height:8px;border-radius:var(--radius-full);background:var(--fill-brand-strong-default);flex-shrink:0;}
+.ptable__rm{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;border-radius:var(--radius-2);color:var(--text-gray-subtlest);cursor:pointer;}
+.ptable__rm:hover{background:var(--fill-gray-base-hovered);color:var(--text-danger);}
+.ptable__rm svg{width:14px;height:14px;}
+.ptable__add{width:100%;display:flex;align-items:center;justify-content:center;gap:var(--space-3);height:40px;border-left:0;border-right:0;border-bottom:0;background:transparent;color:var(--text-brand);font-family:var(--font);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:background var(--duration-fast) var(--ease-out);}
+.ptable__add:hover{background:var(--fill-gray-base-hovered);}
+.ptable__add svg{width:16px;height:16px;}
+
+@media (max-width:720px){
+  .fsec{grid-template-columns:1fr;gap:var(--space-5);}
+  .fsec__desc{max-width:none;}
+  .ncyc__dates{flex-direction:column;max-width:none;}
+  .ptable__row{grid-template-columns:1fr;gap:var(--space-3);}
+  .ptable__head{display:none;}
+  .ccyc-view .actionbar__inner{padding-left:16px;padding-right:16px;}
+}

@@ -1,0 +1,134 @@
+/* ───────────────────────────────────────────────────────────────
+   공정 로드맵 조회 — 첫 진입(empty / first-run) 전용 보조 스타일.
+   · roadmap.scoped.css(원본)는 건드리지 않고, 빈 화면에서만 쓰는 rme-* 헬퍼만 추가(토큰 기반).
+   · 추가 컨트롤은 채워진 상태에서도 동일하게 쓰는 영속 컨트롤(상단 '추가하기' + 컨텍스트 인라인)로 한정.
+   ─────────────────────────────────────────────────────────────── */
+
+/* ── 타겟 제품 트랙 — 빈 공간 클릭으로 인라인 생성(별도 추가 행 없이 공간 절약) ── */
+/* 타겟제품 레인 — 막대 사이는 최대한 타이트, 상하 끝 행에만 숲 공간 */
+body[data-page="product-roadmap"] .rm-head .rm-pbar-row { padding-top: 1px; padding-bottom: 1px; }
+body[data-page="product-roadmap"] .rm-head .rm-pbar-row.rme-row-first { padding-top: var(--space-4); }
+body[data-page="product-roadmap"] .rm-head .rm-pbar-row.rme-row-last { padding-bottom: var(--space-4); }
+body[data-page="product-roadmap"] .rme-track { cursor: pointer; min-height: 26px; }
+/* 빈 상태·막대 행 동일 높이 — 등록 시 영역이 줄지 않도록 트랙 높이 고정 */
+body[data-page="product-roadmap"] .rme-track .rm-pbar { top: 50%; transform: translateY(-50%); height: 26px; cursor: pointer; }
+/* 분기 라벨 행 아래 구분선 — 헤더(연·분기)와 타겟제품 영역 경계를 명확히 */
+body[data-page="product-roadmap"] .rm-head .rm-year { border-bottom: 1px solid var(--border-gray); }
+/* hover 고스트 — 막대가 있는 레인에서 생성 위치(월)를 미리보기 (중립 톤) */
+body[data-page="product-roadmap"] .rme-ghost {
+  position: absolute; top: 50%; height: 26px; display: none; align-items: center; justify-content: center;
+  padding: 0 var(--space-2); transform: translate(-1px, -50%);
+  border: 1px dashed var(--border-gray-strong); border-radius: var(--radius-4);
+  background: var(--surface-gray-stronger); color: var(--text-gray-subtle); pointer-events: none; z-index: 2;
+}
+body[data-page="product-roadmap"] .rme-ghost svg { width: 12px; height: 12px; }
+
+/* ── 빈 영역까지 연도 세로선·라벨열 경계선 잇기 ──
+   원본은 행마다 그리지만(.rm-head/.rm-group__mts/.rm-lane), 빈 화면은 가운데 큰 빈 영역에 행이 없어 선이 끊긴다.
+   간트 컨테이너 전체에 동일 공식(--rm-gl, left=라벨열 폭)으로 배경 그리드 + 라벨열 경계선을 깔아 끝까지 잇는다. */
+/* 간트가 스크롤 영역 전체 높이를 채워, 빈 영역(.rme-empty flex:1)까지 배경 격자가 끝까지 내려가게 한다. */
+body[data-page="product-roadmap"] .rm-gantt { min-height: 100%; }
+body[data-page="product-roadmap"] .rm-gantt::before { content: ''; position: absolute; left: var(--rm-label); right: 0; top: 0; bottom: 0; z-index: 0; pointer-events: none; background-image: var(--rm-gl); }
+body[data-page="product-roadmap"] .rm-gantt::after { content: ''; position: absolute; left: var(--rm-label); top: 0; bottom: 0; width: 1px; margin-left: -1px; background: var(--border-gray); z-index: 0; pointer-events: none; }
+/* 빈 상태: 가운데 연도 그리드 라인(가로·세로)은 제거하고, 가장 왼쪽 라벨열 경계선(2025 왼쪽 = ::after)만 유지 */
+body[data-page="product-roadmap"] .rm-gantt:has(.rme-empty)::before { display: none; }
+/* 빈 상태 안내(중앙) 콘텐츠는 그리드 위로 */
+body[data-page="product-roadmap"] .rme-empty { position: relative; z-index: 1; }
+body[data-page="product-roadmap"] .rme-empty {
+  flex: 1 1 auto; min-height: 360px;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-9);
+}
+/* 문구 판(plate) — 뒤 연도 세로선이 텍스트에 겹치지 않도록 솔리드 표면으로 덮는다. */
+body[data-page="product-roadmap"] .rme-empty__plate {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: var(--space-9) var(--space-10); gap: var(--space-3);
+  /* 카드 크롬(테두리·그림자) 없이, 뒤 연도 세로선이 텍스트에 겹치지 않도록 부드럽게 페이드아웃하는 흰색 클리어링만 깐다 */
+  background: radial-gradient(ellipse 76% 84% at 50% 46%, var(--surface-gray-base) 66%, transparent 100%);
+}
+body[data-page="product-roadmap"] .rme-empty__ic {
+  width: 56px; height: 56px; border-radius: var(--radius-4);
+  background: var(--surface-gray-stronger); color: var(--text-gray-subtle);
+  display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-3);
+}
+body[data-page="product-roadmap"] .rme-empty__ic svg { width: 26px; height: 26px; }
+body[data-page="product-roadmap"] .rme-empty h2 { margin: 0; font-size: 16px; line-height: 24px; letter-spacing: -0.015em; font-weight: 700; color: var(--text-gray-base); word-break: keep-all; }
+body[data-page="product-roadmap"] .rme-empty p { margin: 0; max-width: 440px; font-size: 14px; line-height: 22px; letter-spacing: -0.01em; color: var(--text-gray-subtlest); word-break: keep-all; }
+body[data-page="product-roadmap"] .rme-empty__cta { margin-top: var(--space-5); }
+
+/* ── 타겟 제품 막대 — 클릭=수정 어포던스(hover 시 색상만 진하게 + 편집 아이콘). 삭제는 수정 모달에서만 ── */
+body[data-page="product-roadmap"] .rme-track .rm-pbar { padding-right: var(--space-4); cursor: pointer; transition: background var(--duration-fast) var(--ease-out); }
+body[data-page="product-roadmap"] .rme-track .rm-pbar:hover { background: var(--fill-gray-stronger-hovered); }
+body[data-page="product-roadmap"] .rme-pbar-edit { display: none; align-items: center; justify-content: center; color: var(--text-inverse); opacity: 0.8; flex-shrink: 0; }
+body[data-page="product-roadmap"] .rme-track .rm-pbar:hover .rme-pbar-edit { display: inline-flex; }
+body[data-page="product-roadmap"] .rme-pbar-edit svg { width: 12px; height: 12px; }
+/* 우측 가장자리 리사이즈 핸들 — 아이템(rm-item)과 동일하게 종료(우측)만 조정. 시작은 이동/모달로. */
+body[data-page="product-roadmap"] .rme-rz { position: absolute; top: 0; bottom: 0; width: 7px; z-index: 3; cursor: ew-resize; }
+body[data-page="product-roadmap"] .rme-rz-r { right: 0; }
+body[data-page="product-roadmap"] .rme-rz::after { content: ''; position: absolute; top: 50%; transform: translateY(-50%); width: 3px; height: 14px; border-radius: 2px; background: rgba(255,255,255,0.55); opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
+body[data-page="product-roadmap"] .rme-rz-r::after { right: 2px; }
+body[data-page="product-roadmap"] .rme-track .rm-pbar:hover .rme-rz::after { opacity: 1; }
+body[data-page="product-roadmap"] .rme-track .rm-pbar.is-dragging { background: var(--fill-gray-stronger-hovered); box-shadow: var(--shadow-20); cursor: grabbing; }
+
+/* ── 타겟 제품 등록 폼 (Modal 본문) ── */
+body[data-page="product-roadmap"] .rme-form { display: flex; flex-direction: column; gap: var(--space-5); }
+body[data-page="product-roadmap"] .rme-field { display: flex; flex-direction: column; gap: var(--space-2); }
+body[data-page="product-roadmap"] .rme-field__lab { font-weight: 600; font-size: 13px; line-height: 18px; color: var(--text-gray-base); }
+body[data-page="product-roadmap"] .rme-req { color: var(--text-danger); margin-left: 2px; }
+body[data-page="product-roadmap"] .rme-period__sel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+/* Select 트리거 값은 한 줄로 (연도 2줄 러핑 방지) */
+body[data-page="product-roadmap"] .rme-period__sel .st { white-space: nowrap; }
+body[data-page="product-roadmap"] .rme-err { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); font-size: 12px; line-height: 16px; color: var(--text-danger); }
+body[data-page="product-roadmap"] .rme-err svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+/* ── Modal: Select 드롭다운이 푸터에 가리지 않도록(본문 클리핑 해제) ── */
+body[data-page="product-roadmap"] .rme-modal .modal-body { overflow: visible; }
+
+/* ── MTS 지표 밴드 (제품 헤더 아래) — 빈 화면에서도 항상 골격 노출 ── */
+/* 좌측 라벨 = 지표명·단위 (클릭=명칭/단위 수정). 우측 트랙 = 목표값을 빈 곳 클릭으로 찍어 넣음. */
+body[data-page="product-roadmap"] .rme-mts-lab { cursor: pointer; }
+/* 전체 행 호버 — 좌측 라벨 셀에 들어왔을 때만 발동(트랙은 자체 클릭 어포던스가 있어 혼동 방지). 라벨+트랙 전체 워시, 그립 노출. */
+body[data-page="product-roadmap"] .rme-mts-lab:hover,
+body[data-page="product-roadmap"] .rme-mts-lab:hover ~ .rme-mtrack { background: var(--fill-gray-base-hovered); }
+/* 행 순서 변경 그립 — 좌측 거터(원본 rm-mts-grip), 라벨 셀 호버 시 노출 */
+body[data-page="product-roadmap"] .rme-mts-row .rm-mts-grip { cursor: grab; }
+body[data-page="product-roadmap"] .rme-mts-lab:hover .rm-mts-grip { opacity: 1; }
+body[data-page="product-roadmap"] .rme-mts-row .rm-mts-grip:active { cursor: grabbing; }
+/* MTS 라벨의 수정 아이콘·＋·우측 그룹(rme-mts-edit / rme-mts-lab__r) 규칙은
+   roadmap.scoped.css로 이관(공용) — 조회(app)·작성(empty)·standalone 모두 동일 적용. */
+/* 목표값 트랙·마커(rme-mtrack / rme-mtspt) 규칙은 roadmap.scoped.css로 이관(공용) — 조회·작성·standalone 동일 적용. */
+/* 최초(0개) 상태 — 데이터 행이 아니라 라벨열에 정렬된 EDS ghost 버튼(채워진 상태의 ＋ 버튼과 동일 컴포넌트). */
+body[data-page="product-roadmap"] .rme-mts-emptyrow__lab { padding-left: calc(var(--rm-lab-indent) - var(--space-2)); }
+
+/* ── 목표값 폼 — 지표 컨텍스트 표시 ── */
+body[data-page="product-roadmap"] .rme-pt-ctx { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface-gray-strong); border-radius: var(--radius-3); }
+body[data-page="product-roadmap"] .rme-pt-ctx__k { font-size: 12px; line-height: 16px; color: var(--text-gray-subtlest); flex-shrink: 0; }
+body[data-page="product-roadmap"] .rme-pt-ctx__v { font-weight: 600; font-size: 13px; line-height: 18px; color: var(--text-gray-base); }
+
+/* ── 설비 밴드 — 원본 설비 레인과 동일: 좌측 라벨(설비명+그립, 상단 정렬) + 우측 트랙의 8px 회색 레일 + 흰 아이템 카드 ── */
+body[data-page="product-roadmap"] .rme-equip-body { position: relative; }
+/* 설비 빈 행 — 설비 레인은 흰 바탕이므로 MTS 밴드의 회색 라벨 배경(.rm-row--mts .rm-lab)을 덮어 흰 바탕으로. */
+body[data-page="product-roadmap"] .rme-equip-emptyrow.rm-row--mts .rm-lab { background: var(--surface-gray-base); }
+/* 설비명 라벨 셀 호버 = 좌측 셀에서만 그립·수정 아이콘 노출(트랙과 분리) */
+body[data-page="product-roadmap"] .rme-equip-lab { cursor: pointer; }
+body[data-page="product-roadmap"] .rme-equip-lane:hover .rm-lane__grip { opacity: 1; }
+body[data-page="product-roadmap"] .rme-equip-edit { display: none; align-items: center; margin-left: var(--space-2); color: var(--text-gray-subtlest); flex-shrink: 0; }
+body[data-page="product-roadmap"] .rme-equip-edit svg { width: 12px; height: 12px; }
+body[data-page="product-roadmap"] .rme-equip-lab:hover .rme-equip-edit { display: inline-flex; }
+body[data-page="product-roadmap"] .rme-equip-lab__r { margin-left: auto; }
+/* 트랙 — 빈 곳 클릭으로 기간 카드 생성(＋ 고스트 미리보기) */
+body[data-page="product-roadmap"] .rme-equip-track { cursor: pointer; }
+/* 설비 기간 = 레일 위 흰 카드(원본 rm-item 카드 재사용). 클릭=수정 어포던스(hover 시 링 + 편집 아이콘) */
+body[data-page="product-roadmap"] .rme-equip-item { cursor: pointer; }
+body[data-page="product-roadmap"] .rme-equip-item .rm-item__card { cursor: pointer; transition: box-shadow var(--duration-fast) var(--ease-out); }
+body[data-page="product-roadmap"] .rme-equip-item:hover .rm-item__card { box-shadow: 0 0 0 1px var(--border-interactive-hovered), var(--shadow-20); }
+body[data-page="product-roadmap"] .rme-equip-item.is-dragging { opacity: 0.5; }
+body[data-page="product-roadmap"] .rme-equip-item .rm-item__t { font-variant-numeric: tabular-nums; }
+/* 우측 가장자리 리사이즈 핸들 — 흰 카드 위라 회색 그립으로 표시 */
+body[data-page="product-roadmap"] .rme-equip-item .rme-rz::after { background: var(--border-gray-strong); opacity: 0; }
+body[data-page="product-roadmap"] .rme-equip-item:hover .rme-rz::after { opacity: 1; }
+/* 카드 내 편집 아이콘 — hover 시 우측 노출 */
+body[data-page="product-roadmap"] .rme-equip-item-edit { display: none; margin-left: var(--space-2); color: var(--text-gray-subtle); flex-shrink: 0; }
+body[data-page="product-roadmap"] .rme-equip-item:hover .rme-equip-item-edit { display: inline-flex; }
+
+

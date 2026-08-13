@@ -1,0 +1,10 @@
+/**
+ * erm-v2-only CSS overrides — keep this file small.
+ * Prefer fixing upstream prototype styles when a change applies globally.
+ */
+
+/* Stub pages that reuse cycle list page chrome */
+body[data-page='permissions'] .cyc-wrap,
+body[data-page='permissions'] .cyc-phead__title {
+  max-width: none;
+}

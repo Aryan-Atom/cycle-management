@@ -1,0 +1,111 @@
+/* EDS · Reset + global element defaults + focus-ring system */
+/* ───────────────────────────────────────────────────────────────────
+   1.2 · RESET
+   브라우저 기본 스타일을 디자인 시스템의 출발선으로 통일
+   ─────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FOCUS RING — 단일 소스 정의
+   ───────────────────────────────────────────────────────────────────
+   시스템 전체 focus 표현을 여기 한 곳에서 관리. 각 컴포넌트는 자기
+   selector에 focus 스타일을 따로 정의하지 않고, 아래 그룹에 합류만 함.
+
+   • 타입 1 (감쌈)      : 요소를 바깥에서 1.5px outline + offset 2px로 감쌈.
+                          대부분의 인터랙션 요소 (button, link, tag, chip,
+                          checkbox/radio/toggle mark, pagination 등)
+   • 타입 1-inset (안쪽) : 잘림 방지가 필요한 네비게이션 요소는 offset -2px로
+                          요소 안쪽에 outline (탭, 사이드 네비 등)
+   • 타입 2 (테두리 자체) : 자체 테두리를 가진 입력 컴포넌트는 border-color만
+                          전환 (input, select, textarea, datepicker)
+
+   값을 바꾸려면 :root의 --focus-* 토큰만 수정하면 전체에 반영됨.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --focus-width:2px;
+  --focus-color:var(--border-focused);
+  --focus-offset:2px;
+}
+
+/* ── 타입 1: 감쌈 ─────────────────────────────────────────────── */
+.btn:focus-visible,
+.lk:focus-visible,
+.bc-item a:focus-visible,
+.tag:focus-visible,
+.chip:focus-visible,
+.pg-btn:focus-visible,
+.ss-close:focus-visible,
+.cmt-action-btn:focus-visible,
+.ic-btn:focus-visible,
+.ic-close:focus-visible,
+.cb-item input[type=checkbox]:focus-visible + .cb-mark,
+.radio-item input[type=radio]:focus-visible + .radio-mark,
+.tgl-item input[type=checkbox]:focus-visible + .tgl-track{
+  outline:var(--focus-width) solid var(--focus-color);
+  outline-offset:var(--focus-offset);
+}
+/* 컨테이너 없이 텍스트만 있는 인라인 링크(Link·Breadcrumb)는
+   outline 모서리를 radius-1(2px)로 통일 */
+.lk:focus-visible,
+.bc-item a:focus-visible   {border-radius:var(--radius-1);}
+
+/* ── 타입 1-inset: 안쪽 (잘림 방지 네비게이션) ──────────────────── */
+.snav-item:focus-visible,
+.si:focus-visible,
+.cal-day:focus-visible,
+.tab-line-item:focus-visible,
+.seg-item:focus-visible,
+.gnb-rail-item:focus-visible,
+.gnb-rail-util:focus-visible{
+  outline:var(--focus-width) solid var(--focus-color);
+  outline-offset:-2px;
+}
+.tab-line-item:focus-visible,.seg-item:focus-visible{border-radius:var(--radius-1);}
+.si:focus-visible       {border-radius:var(--radius-2);}
+.cal-day:focus-visible  {border-radius:var(--radius-3);}
+/* GNB 레일은 어두운 배경이므로 회색 계열 outline */
+.gnb-rail-item:focus-visible,
+.gnb-rail-util:focus-visible{outline-color:var(--gray-30);}
+
+/* ── 타입 2: 테두리 자체 (입력 컴포넌트) ───────────────────────── */
+.ta:focus:not(:disabled):not([readonly]),
+.st:focus-visible:not(.dis):not(.ro),
+.dp-input:focus:not(.dis){
+  outline:none;
+  border-color:var(--focus-color);
+}
+/* input/select/datepicker는 .open · :focus-within 상태에서 테두리 전환 (각 컴포넌트 규칙에 정의) */
+
+/* Dropdown Menu 트리거(.sw-dd .st)는 버튼 언어 — 타입 1 outline 포커스 */
+.sw.sw-dd .st:focus-visible{
+  outline:var(--focus-width) solid var(--focus-color);
+  outline-offset:var(--focus-offset);
+  border-color:transparent;
+}
+html,
+body{
+  height:100%;
+}
+body{
+  font-family:var(--font);
+  background:var(--surface-gray-base);
+  color:var(--text-gray-base);
+  font-size:14px;
+  line-height:24px;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  flex-direction:column;
+}
+button,
+input{
+  font-family:var(--font);
+}
+svg{
+  display:block;
+}

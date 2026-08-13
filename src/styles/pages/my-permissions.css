@@ -1,0 +1,68 @@
+/* proto/my-permissions.css -> body[data-page="my-permissions"] (SPA route-scoped)
+   내 권한 페이지 레이아웃 + 셀 헬퍼. EDS semantic 토큰만 사용(임의값 없음). */
+
+body[data-page="my-permissions"] .app { display: flex; height: 100vh; overflow: hidden; }
+body[data-page="my-permissions"] .main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+body[data-page="my-permissions"] .scroll { flex: 1; overflow-y: auto; scrollbar-gutter: stable; }
+
+body[data-page="my-permissions"] .mp-wrap { max-width: var(--w-narrow); margin: 0 auto; }
+body[data-page="my-permissions"] .mp-banner a { white-space: nowrap; }
+body[data-page="my-permissions"] .mp-banner { margin: 0 0 var(--space-5); }
+body[data-page="my-permissions"] .mp-crumb { margin-bottom: var(--space-5); }
+
+/* 페이지 헤더 */
+body[data-page="my-permissions"] .mp-phead { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-7); margin-bottom: var(--space-7); flex-wrap: wrap; }
+body[data-page="my-permissions"] .mp-phead__main { flex: 1 1 auto; min-width: 0; }
+body[data-page="my-permissions"] .mp-title { margin: 0; }
+body[data-page="my-permissions"] .mp-phead__sub { margin-top: var(--space-3); display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3);
+  font-size: 14px; line-height: 20px; letter-spacing: -0.01em; color: var(--text-gray-subtle); }
+body[data-page="my-permissions"] .mp-phead__sub > span { white-space: nowrap; }
+body[data-page="my-permissions"] .mp-phead__sub b { font-weight: 600; color: var(--text-gray-base); font-variant-numeric: tabular-nums; }
+body[data-page="my-permissions"] .mp-phead__sep { display: inline-block; width: 1px; height: 12px; background: var(--border-gray); }
+body[data-page="my-permissions"] .mp-who { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-gray-base); }
+
+body[data-page="my-permissions"] .mp-who__dept { color: var(--text-gray-subtlest); font-size: 13px; }
+
+body[data-page="my-permissions"] .mp-phead__act { flex-shrink: 0; }
+
+/* 탭바 — 독립 행(뷰 전환) */
+body[data-page="my-permissions"] .mp-tabs { margin-bottom: var(--space-5); }
+
+/* 툴바 — 검색만 */
+body[data-page="my-permissions"] .mp-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-5); }
+body[data-page="my-permissions"] .mp-toolbar__act { flex-shrink: 0; margin-left: auto; }
+body[data-page="my-permissions"] .mp-search { width: 260px; }
+body[data-page="my-permissions"] .mp-note { margin: 0 0 var(--space-5); }
+
+/* 테이블 카드 */
+body[data-page="my-permissions"] .mp-tablecard { border: 1px solid var(--border-gray); border-radius: var(--radius-4); overflow: hidden; background: var(--surface-gray-base); }
+body[data-page="my-permissions"] .mp-tablescroll { overflow-x: auto; }
+body[data-page="my-permissions"] .dt.mp-dt { min-width: 720px; }
+body[data-page="my-permissions"] .mp-dt td { vertical-align: middle; }
+
+/* 셀 헬퍼 */
+body[data-page="my-permissions"] .mp-mod { color: var(--text-gray-base); }
+body[data-page="my-permissions"] .mp-prod { color: var(--text-gray-base); font-weight: 500; }
+body[data-page="my-permissions"] .mp-proc { color: var(--text-gray-base); }
+body[data-page="my-permissions"] .mp-date { color: var(--text-gray-subtle); font-variant-numeric: tabular-nums; font-size: 13px; }
+body[data-page="my-permissions"] .mp-perms { display: inline-flex; flex-wrap: wrap; gap: var(--space-2); }
+body[data-page="my-permissions"] .mp-permtext { color: var(--text-gray-subtle); font-size: 13px; }
+
+/* 신청 상세 사이드시트 — 속성 리스트는 EDS 공용 .ss-proplist(components.css) 사용, 박스 없이 통일 */
+body[data-page="my-permissions"] .ss-proplist__v.is-reject { color: var(--text-danger); }
+body[data-page="my-permissions"] .mp-ss-grants { display: flex; flex-direction: column; gap: var(--space-3); }
+body[data-page="my-permissions"] .mp-ss-grant { display: flex; align-items: center; gap: var(--space-3); }
+/* 승인 정보 — 시트 폭 끝까지 풀블리드 그레이 밴드. 안쪽 패딩=본문 패딩(space-8)이라 라벨이 위 신청 정보와 정렬됨 */
+body[data-page="my-permissions"] .mp-ss-group { display: flex; flex-direction: column; gap: var(--space-5); margin: var(--space-8) calc(-1 * var(--space-8)) calc(-1 * var(--space-8)); padding: var(--space-6) var(--space-8); background: var(--surface-gray-strong); }
+body[data-page="my-permissions"] .mp-ss-pending { margin-top: var(--space-8); color: var(--text-gray-subtlest); }
+body[data-page="my-permissions"] .mp-src { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-gray-subtle); font-size: 13px; }
+body[data-page="my-permissions"] .mp-src svg { color: var(--text-gray-subtlest); }
+body[data-page="my-permissions"] .mp-src.is-req svg { color: var(--text-brand); }
+body[data-page="my-permissions"] .mp-target { display: inline-flex; align-items: baseline; gap: var(--space-2); color: var(--text-gray-base); }
+body[data-page="my-permissions"] .mp-target__sep { color: var(--text-gray-subtlest); }
+body[data-page="my-permissions"] .mp-target__n { color: var(--text-gray-subtlest); font-size: 12px; font-variant-numeric: tabular-nums; }
+body[data-page="my-permissions"] .mp-reason { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-gray-subtle); font-size: 13px; }
+body[data-page="my-permissions"] .mp-statuswrap { display: inline-flex; align-items: center; gap: var(--space-2); }
+body[data-page="my-permissions"] .mp-statuswrap svg { color: var(--text-gray-subtlest); cursor: help; }
+
+

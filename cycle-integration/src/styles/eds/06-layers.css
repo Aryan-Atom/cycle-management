@@ -1,0 +1,20 @@
+/* EDS · Layering (z-index) + layout dimensions */
+:root{
+/* ═══ Z-INDEX — Layering scale ═════════════════════════════════ */
+  --z-base:0;        /* @kind other */
+  --z-sticky:100;    /* @kind other */
+  --z-dropdown:1000; /* @kind other */
+  --z-overlay:2000;  /* @kind other */
+  --z-modal:2100;    /* @kind other */
+  --z-toast:3000;    /* @kind other */
+  --z-tooltip:4000;  /* @kind other */
+
+  /* ═══ LAYOUT ═══════════════════════════════════════════════════ */
+  --nav-w:224px;
+  --page-gutter:var(--space-9);   /* 본문 좌우 기본 여백(래퍼·하단 액션바가 공유) = 32px */
+  --page-gutter-y:var(--space-8); /* 본문 상하 기본 여백 = 24px */
+
+  /* Side sheet 폭 — 조회(읽기)=표준 480 / 편집(쓰기)=와이드 600. 좁은 뷰포트 92vw 상한. */
+  --sheet-w-std:min(480px, 92vw);
+  --sheet-w-wide:min(600px, 92vw);
+}

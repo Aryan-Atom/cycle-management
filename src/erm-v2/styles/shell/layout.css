@@ -1,0 +1,22 @@
+/**
+ * erm-v2 shell — layout without top navigation bar.
+ * Uses prototype .app / .snav / .main / .scroll classes from home.css.
+ */
+
+@import '../../../styles/pages/home.css';
+
+/* erm-v2 runs without TopBar — full viewport height, no top padding */
+body[data-page='cycles'] .app,
+body[data-page='cycle-detail'] .app,
+body[data-page='create'] .app,
+body[data-page='permissions'] .app {
+  padding-top: 0;
+}
+
+/* Collapsed sidenav reopen button — align with module rail (no topbar offset) */
+body[data-page='cycles'] .snav-reopen-anchor,
+body[data-page='cycle-detail'] .snav-reopen-anchor,
+body[data-page='create'] .snav-reopen-anchor,
+body[data-page='permissions'] .snav-reopen-anchor {
+  top: 12px;
+}

@@ -1,0 +1,39 @@
+Cycle Integration Package — file manifest
+=========================================
+
+Copied for office paste (paths relative to cycle-integration/src/)
+
+erm-v2/
+  layout/ermV2Layout.js          Shell: module rail + sidenav + main
+  components/
+    moduleRail.js                Dark GNB module rail
+    sideNavV2.js                 Equipment Roadmap secondary nav
+    cycle*.js                    Legacy helpers (list page uses EDS directly)
+  pages/
+    cycle-management/            Cycle list
+    cycle-detail/                Cycle detail
+    create-cycle/                  Open new cycle
+  data/
+    sideNavV2Data.js             Nav config — edit for office URLs
+    moduleRailData.js            Module rail items
+    mockData.js                  Cycle CRUD — replace with API
+    detailMockData.js            Workflow dates + process tree mock
+  utils/cycleHelpers.js          Filter, sort, status helpers
+  styles/                        erm-v2 style entry + shell overrides
+  routes.js                      React Router bundle (recommended)
+  ermV2App.js                    Standalone internal router
+  index.js                       Public exports
+
+design-system/
+  eds.js                         EDS component barrel
+  icons.js                       SVG sprite
+  popover-positioner.js          Menu/popover positioning
+  datepicker-kbd.js              DatePicker keyboard
+  components/                    Badge, Button, DataTable, GNB, …
+
+styles/
+  eds/                           Design tokens + component CSS
+  shell/app-shell.css            TopBar + module rail shell
+  pages/                         Route-scoped CSS (cycles, detail, create, …)
+
+Total: 85 files (see glob cycle-integration/**)

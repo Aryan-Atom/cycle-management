@@ -1,0 +1,13 @@
+/* EDS · Motion (duration + easing) + overlay backdrop */
+:root{
+/* ═══ MOTION — Duration & Easing ═══════════════════════════════ */
+  --duration-instant:80ms;   /* @kind other */ /* hover/press feedback */
+  --duration-fast:120ms;     /* @kind other */ /* small state changes */
+  --duration-base:160ms;     /* @kind other */ /* standard transitions */
+  --duration-slow:240ms;     /* @kind other */ /* layout shifts */
+  --ease-out:cubic-bezier(0.16, 1, 0.3, 1);    /* @kind other */
+  --ease-in-out:cubic-bezier(0.65, 0, 0.35, 1); /* @kind other */
+
+  /* ═══ OVERLAY — Modal/Drawer backdrop ══════════════════════════ */
+  --overlay-default:rgba(17, 24, 39, .48);
+}

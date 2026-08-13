@@ -1,0 +1,146 @@
+/* EDS · Color tokens — primitives + semantic aliases */
+:root{
+/* ═══ COLOR ═════════════════════════════════════════════════════ */
+
+  /* ── Color Primitives ─────────────────────────────────────────── */
+  /* Gray — 12 steps (배경, 텍스트, 보더 기본 팔레트) */
+  --gray-00:#FFFFFF; --gray-05:#F8F9FB; --gray-10:#F1F3F6;
+  --gray-20:#E6E9EF; --gray-30:#D3D8E2; --gray-40:#B0B8C8;
+  --gray-50:#7E8A9E; --gray-60:#58637A; --gray-70:#3C4557;
+  --gray-80:#252D3D; --gray-90:#1A2130; --gray-95:#111827;
+
+  /* Brand — Primary action, link, focus */
+  --brand-05:#F4F8FF; --brand-10:#DDEAFF; --brand-20:#C4D9FF;
+  --brand-30:#90B5FF; --brand-40:#4589FF; --brand-50:#2A76FE;
+  --brand-60:#0F62FE; --brand-70:#0043CE; --brand-80:#002D9C;
+  --brand-90:#001D6C; --brand-95:#001141;
+
+  /* Green — Success, 정상 운영 상태 */
+  --green-05:#F0FAF4; --green-10:#D6F0E1; --green-20:#A8DFB8;
+  --green-30:#6FCC8C; --green-40:#42B368; --green-50:#28A15A;
+  --green-60:#1E8A49; --green-70:#1A6B3A; --green-80:#134D2A;
+  --green-90:#0B321B; --green-95:#041A0D;
+
+  /* Orange — Warning, 점검 필요 상태 */
+  --orange-05:#FFFCF0; --orange-10:#FFF5CC; --orange-20:#FFE680;
+  --orange-30:#F5C800; --orange-40:#E0A800; --orange-50:#B87800;
+  --orange-60:#8F5C00; --orange-70:#5C3A00; --orange-80:#3D2600;
+  --orange-90:#1F1200; --orange-95:#0F0900;
+
+  /* Red — Danger, 장애/긴급 상태 */
+  --red-05:#FEF0F0; --red-10:#FDD9DC; --red-20:#F4AAAE;
+  --red-30:#EC7A80; --red-40:#E24D56; --red-50:#CA3643;
+  --red-60:#B32030; --red-70:#8B1A1A; --red-80:#6B1212;
+  --red-90:#320B0B; --red-95:#220404;
+
+  /* Purple — Visited link · 이미 본/사용된 항목 표시 */
+  --purple-05:#F6F2FF; --purple-10:#E8DAFF; --purple-20:#D4BBFF;
+  --purple-30:#BE95FF; --purple-40:#A56EFF; --purple-50:#8A3FFC;
+  --purple-60:#6929C4; --purple-70:#491D8B; --purple-80:#31135E;
+  --purple-90:#1C0F30; --purple-95:#0E0719;
+
+  /* ── Semantic · Text ──────────────────────────────────────────── */
+  --text-gray-base:var(--gray-95);
+  --text-gray-subtle:var(--gray-70);
+  --text-gray-subtlest:var(--gray-50);
+  --text-disabled:var(--gray-40);
+  --text-placeholder:var(--gray-40);
+  --text-inverse:var(--gray-00);
+  --text-inverse-subtle:var(--gray-40);   /* 다크 표면 위 resting 잉크 (GNB 레일 아이콘/라벨) */
+  --text-brand:var(--brand-60);
+  --text-brand-hovered:var(--brand-70);
+  --text-brand-pressed:var(--brand-80);
+  --text-visited:var(--purple-60);
+  --text-success:var(--green-60);
+  --text-warning:var(--orange-60);
+  --text-danger:var(--red-50);
+
+  /* ── Semantic · Surface (배경면) ──────────────────────────────── */
+  /* gray 강도 축 (4단계) */
+  --surface-gray-base:var(--gray-00);
+  --surface-gray-strong:var(--gray-05);
+  --surface-gray-stronger:var(--gray-10);
+  --surface-gray-strongest:var(--gray-20);
+  --surface-inverse:var(--gray-90);
+  --surface-inverse-strong:var(--gray-95); /* 더 깊은 다크 면 (GNB 레일 본체) */
+  /* color별 surface — 3단계 명명 (base/strong/stronger)
+   · base(-05): 본문에 옅게 깔리는 배경 (Section Message, 인풋 Error 등)
+   · strong(-10): 자기 시각 단위로 식별되어야 하는 강조 배경 (Badge.Default 등)
+   · stronger(-40): 진한 강조 (현재 미사용, 예비) */
+  --surface-brand-base:var(--brand-05);
+  --surface-brand-strong:var(--brand-10);
+  --surface-brand-stronger:var(--brand-40);
+  --surface-success-base:var(--green-05);
+  --surface-success-strong:var(--green-10);
+  --surface-success-stronger:var(--green-40);
+  --surface-warning-base:var(--orange-05);
+  --surface-warning-strong:var(--orange-10);
+  --surface-warning-stronger:var(--orange-40);
+  --surface-danger-base:var(--red-05);
+  --surface-danger-strong:var(--red-10);
+  --surface-danger-stronger:var(--red-40);
+
+  /* ── Semantic · Fill (인터랙티브 채움) ────────────────────────── */
+  /* gray.base (베이스 강도) — 평소 투명, hovered/pressed만 정의 */
+  --fill-gray-base-default:var(--gray-00);
+  --fill-gray-base-hovered:var(--gray-10);
+  --fill-gray-base-pressed:var(--gray-20);
+
+  --fill-gray-strong-default:var(--gray-10);
+  --fill-gray-strong-hovered:var(--gray-20);
+  --fill-gray-strong-pressed:var(--gray-30);
+
+  --fill-gray-stronger-default:var(--gray-40);
+  --fill-gray-stronger-hovered:var(--gray-50);
+  --fill-gray-stronger-pressed:var(--gray-60);
+
+  --fill-gray-strongest-default:var(--gray-70);
+  --fill-gray-strongest-hovered:var(--gray-80);
+  --fill-gray-strongest-pressed:var(--gray-90);
+
+  --fill-brand-strong-default:var(--brand-60);
+  --fill-brand-strong-hovered:var(--brand-70);
+  --fill-brand-strong-pressed:var(--brand-80);
+  --fill-brand-strong-disabled:var(--brand-30);
+
+  /* brand.base — 옅은 강도 인터랙션 (데이터 테이블 선택 행 등) */
+  --fill-brand-base-hovered:var(--brand-05);
+  --fill-brand-base-pressed:var(--brand-10);
+
+  --fill-active-default:var(--brand-10);
+  --fill-active-hovered:var(--brand-20);
+  --fill-active-pressed:var(--brand-30);
+
+  --fill-danger-strong-default:var(--red-50);
+  --fill-danger-strong-hovered:var(--red-60);
+  --fill-danger-strong-pressed:var(--red-70);
+
+  /* danger.base — 옅은 강도 인터랙션 (danger 메뉴 등) */
+  --fill-danger-base-hovered:var(--red-05);
+  --fill-danger-base-pressed:var(--red-10);
+
+  /* inverse — 다크 표면(GNB 레일) 인터랙션.
+     selected는 베이스 채움(gray-70), hover/press는 그 위에 겹치는 state-layer
+     (화이트 오버레이) — Material·Asana 방식. resting/selected 어디에 얹혀도 단조 증가. */
+  --fill-inverse-selected:var(--gray-70);
+  --state-inverse-hover:rgba(255,255,255,.06);
+  --state-inverse-press:rgba(255,255,255,.12);
+
+  --fill-disabled:var(--gray-20);
+
+  /* ── Semantic · Border ────────────────────────────────────────── */
+  --border-gray:var(--gray-20);
+  --border-gray-strong:var(--gray-40);
+  --border-gray-strongest:var(--gray-60);
+  --border-interactive-default:var(--gray-30);
+  --border-interactive-hovered:var(--gray-40);
+  --border-focused:var(--brand-60);
+  /* --focus-ring: DEPRECATED — focus ring을 outline 방식으로 통일하면서 box-shadow 폐기 (2025) */
+  --border-brand:var(--brand-60);
+  --border-success:var(--green-60);
+  --border-warning:var(--orange-50);
+  --border-danger:var(--red-50);
+  /* inverse — 다크 표면 위 구분선/보더 (GNB 레일) */
+  --border-inverse:var(--gray-80);
+  --border-inverse-strong:var(--gray-70);
+}

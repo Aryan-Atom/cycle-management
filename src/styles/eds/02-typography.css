@@ -1,0 +1,6 @@
+/* EDS · Typography tokens — font family */
+:root{
+/* ═══ TYPOGRAPHY ════════════════════════════════════════════════ */
+  /* Font family — 사이즈/웨이트 클래스는 1.4 Typography Utilities 참고 */
+  --font:'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+}
